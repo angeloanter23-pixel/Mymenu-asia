@@ -17,7 +17,10 @@ const LoginView: React.FC<{ onBack: () => void; onLoginSuccess: () => void }> = 
     await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/admin`
+        redirectTo: `${window.location.origin}/admin`,
+        queryParams: {
+          prompt: 'select_account'
+        }
       }
     });
   };
@@ -30,7 +33,7 @@ const LoginView: React.FC<{ onBack: () => void; onLoginSuccess: () => void }> = 
         {user ? (
           <div className="space-y-6">
             <h2 className="text-xl font-bold text-slate-900">Welcome back</h2>
-            <p className="text-slate-500 text-sm">You are logged in as <span className="font-bold text-slate-900">{user.email}</span></p>
+            <p className="text-slate-500 text-sm">You were previously logged in as <span className="font-bold text-slate-900">{user.email}</span></p>
             <button 
               onClick={onLoginSuccess} 
               className="w-full h-[56px] bg-slate-900 text-white rounded-full font-bold text-[15px] shadow-lg hover:bg-slate-800 transition-all"
@@ -47,7 +50,6 @@ const LoginView: React.FC<{ onBack: () => void; onLoginSuccess: () => void }> = 
         ) : (
           <div className="space-y-6">
             <h2 className="text-xl font-bold text-slate-900">Create your menu</h2>
-            <p className="text-slate-500 text-sm">Sign in to get started</p>
             <button 
               onClick={handleGoogleLogin} 
               className="w-full h-[56px] bg-white border border-slate-200 rounded-full font-bold text-[15px] text-slate-900 shadow-sm hover:bg-slate-50 transition-all flex items-center justify-center gap-3"
