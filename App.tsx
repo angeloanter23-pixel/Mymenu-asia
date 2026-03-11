@@ -15,6 +15,7 @@ import VariationDrawer from './components/VariationDrawer';
 import FeedbackForm from './components/FeedbackForm';
 import WelcomeModal from './components/WelcomeModal';
 
+import LoginView from './views/LoginView';
 import MenuView from './views/MenuView';
 import PremiumMenuView from './views/PremiumMenuView';
 import ModernMenuView from './views/ModernMenuView';
@@ -365,6 +366,7 @@ export default function App() {
             const end = new Date(restaurant.trial_end_at).getTime();
             if (Date.now() > end) {
               setInactiveReason('trial_ended');
+              window.history.replaceState(null, '', `/admin/${restaurant.id}/trial-ended`);
             }
           }
         } catch (e) {
@@ -548,7 +550,8 @@ export default function App() {
       case 'privacy':
       case 'node-registry':
       case 'compliance':
-        return <LandingView initialOverlay={currentView === 'landing' ? null : currentView} onOverlayChange={(overlay) => navigateTo((overlay as ViewState) || 'landing')} onStart={() => navigateTo('demo')} onCreateMenu={() => navigateTo('admin')} onImportMenu={() => {}} onMenuClick={() => setIsSidebarOpen(true)} onAffiliateAuth={() => navigateTo('affiliate-auth')} onAdminAuth={() => navigateTo('admin')} />;
+        return <LandingView initialOverlay={currentView === 'landing' ? null : currentView} onOverlayChange={(overlay) => navigateTo((overlay as ViewState) || 'landing')} onStart={() => navigateTo('demo')} onCreateMenu={() => navigateTo('login')} onImportMenu={() => {}} onMenuClick={() => setIsSidebarOpen(true)} onAffiliateAuth={() => navigateTo('affiliate-auth')} onAdminAuth={() => navigateTo('admin')} />;
+      case 'login': return <LoginView onBack={() => navigateTo('landing')} onLoginSuccess={() => navigateTo('admin')} />;
       case 'upgrade': return <UpgradeView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} title="Upgrade your plan" subtitle="Choose the plan that fits your business needs." />;
       case 'trial-end': return <TrialEndedView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
       case 'inactive': return <InactiveView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
