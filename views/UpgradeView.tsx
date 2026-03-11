@@ -38,142 +38,92 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col items-center py-12 md:py-20 px-6">
-        <div className="max-w-4xl w-full space-y-16">
+      <main className="flex-1 flex flex-col items-center py-12 md:py-24 px-6">
+        <div className="max-w-3xl w-full space-y-20">
           
           {/* Hero Section */}
-          <div className="text-center space-y-6 animate-fade-in">
-            <div className={`w-20 h-20 rounded-[1.5rem] flex items-center justify-center mx-auto text-3xl shadow-inner border ${isExpired ? 'bg-rose-50 text-rose-500 border-rose-100' : 'bg-indigo-50 text-indigo-600 border-indigo-100'}`}>
-              <i className={`fa-solid ${isExpired ? 'fa-hourglass-end' : 'fa-rocket'}`}></i>
+          <div className="text-center space-y-8 animate-fade-in">
+            <div className="w-20 h-20 rounded-full bg-slate-900 flex items-center justify-center mx-auto text-white text-3xl shadow-2xl">
+              <i className="fa-solid fa-hourglass-end"></i>
             </div>
-            <div className="space-y-3">
-              <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight uppercase leading-none">
-                {isExpired ? 'Trial Expired' : 'Upgrade to Pro'}
+            <div className="space-y-6">
+              <h2 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-[1.1]">
+                Your 24-hour trial <br/> has ended.
               </h2>
-              <p className="text-slate-500 font-medium text-lg max-w-xl mx-auto leading-relaxed">
-                {isExpired ? (
-                  <>Your 24-hour trial period has ended. <br/> <span className="text-slate-900 font-bold">Upgrade now</span> to continue managing your restaurant and accepting orders.</>
-                ) : (
-                  <>Unlock the full potential of your restaurant with our <span className="text-slate-900 font-bold">Professional Plan</span>.</>
-                )}
-              </p>
-            </div>
-          </div>
-
-          {/* Pricing & Payment Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-slide-up">
-            
-            {/* Professional Plan Card */}
-            <div className="bg-slate-900 rounded-[2.5rem] p-10 text-white shadow-2xl relative overflow-hidden flex flex-col justify-between border border-slate-800">
-              <div className="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-black uppercase tracking-widest px-6 py-2 rounded-bl-2xl">Lifetime Access</div>
-              
-              <div>
-                <div className="mb-8">
-                  <h3 className="text-[13px] font-black uppercase tracking-[0.3em] text-indigo-400 mb-4">Professional Plan</h3>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-5xl font-black tracking-tighter">₱1,299</span>
-                    <span className="text-sm font-bold text-slate-500 uppercase tracking-widest">One-time</span>
-                  </div>
-                </div>
-
-                <ul className="space-y-4 mb-10">
-                  {[
-                    "Unlimited Menu Items",
-                    "Unlimited Table QR Nodes",
-                    "Real-time Order Console",
-                    "Sales & Feedback Analytics",
-                    "AI Menu Assistant Access",
-                    "Lifetime Updates & Support"
-                  ].map((feature, i) => (
-                    <li key={i} className="flex items-center gap-3 text-sm font-bold text-slate-300">
-                      <i className="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="space-y-4">
-                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest text-center mb-2">Send proof of payment via messenger or Gmail</p>
-                <button 
-                  onClick={() => setShowPaymentModal(true)}
-                  className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-900/40 hover:bg-indigo-500 transition-all active:scale-[0.98] flex items-center justify-center gap-3"
-                >
-                  <i className="fa-solid fa-rocket text-lg"></i>
-                  <span>Upgrade Now</span>
-                </button>
-                <div className="grid grid-cols-2 gap-3">
-                  <button 
-                    onClick={() => window.open('https://m.me/940288252493266', '_blank')}
-                    className="py-4 bg-white/10 text-white border border-white/10 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-white/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
-                  >
-                    <i className="fa-brands fa-facebook-messenger"></i>
-                    <span>Messenger</span>
-                  </button>
-                  <button 
-                    onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Upgrade%20to%20Pro%20Plan'}
-                    className="py-4 bg-white/10 text-white border border-white/10 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-white/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
-                  >
-                    <i className="fa-solid fa-envelope"></i>
-                    <span>Gmail</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Payment Methods Card */}
-            <div className="bg-white rounded-[2.5rem] p-10 border border-slate-200 shadow-xl flex flex-col justify-between">
-              <div className="space-y-8">
-                <div>
-                  <h3 className="text-[13px] font-black uppercase tracking-[0.3em] text-slate-400 mb-6">Payment Options</h3>
-                  <div className="grid grid-cols-1 gap-4">
-                    <div className="p-8 bg-slate-50 rounded-3xl border border-slate-100 flex items-center gap-6 group hover:border-blue-200 transition-all">
-                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
-                        <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/payments/gcash.png" alt="GCash" className="w-10 h-10 object-contain" referrerPolicy="no-referrer" />
-                      </div>
-                      <div>
-                        <span className="text-[11px] font-black uppercase tracking-widest text-blue-600 block mb-1">GCash</span>
-                        <p className="text-xl font-bold text-slate-900">0929 375 9739</p>
-                        <p className="text-xs font-bold text-slate-400 uppercase tracking-tight">Angelo Anter</p>
-                      </div>
-                    </div>
-                    <div className="p-8 bg-slate-50 rounded-3xl border border-slate-100 flex items-center gap-6 group hover:border-emerald-200 transition-all">
-                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
-                        <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/payments/maya.png" alt="Maya" className="w-10 h-10 object-contain" referrerPolicy="no-referrer" />
-                      </div>
-                      <div>
-                        <span className="text-[11px] font-black uppercase tracking-widest text-emerald-600 block mb-1">Maya</span>
-                        <p className="text-xl font-bold text-slate-900">0929 375 9739</p>
-                        <p className="text-xs font-bold text-slate-400 uppercase tracking-tight">Angelo Anter</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-8 bg-slate-50 rounded-[2rem] border border-slate-100 space-y-6">
-                   <div className="space-y-2">
-                      <h3 className="text-[10px] font-black text-orange-500 uppercase tracking-[0.5em]">Direct Access</h3>
-                      <h2 className="text-2xl font-bold tracking-tight text-slate-900 uppercase">Need a question?</h2>
-                   </div>
-                   <p className="text-sm text-slate-500 font-medium leading-relaxed">Have questions about the platform or need a custom solution? Reach out to our specialist team.</p>
-                   
-                   <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-slate-400 border border-slate-100 shadow-sm"><i className="fa-solid fa-envelope"></i></div>
-                      <div>
-                         <p className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Email Support</p>
-                         <p className="text-sm font-bold text-slate-900">hello@mymenu.asia</p>
-                      </div>
-                   </div>
-                </div>
-              </div>
-
-              <div className="pt-8 text-center">
-                <p className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">
-                  Need help? <span className="text-indigo-600 cursor-pointer hover:underline" onClick={() => window.open('https://m.me/940288252493266', '_blank')}>Chat with a human</span>
+              <div className="space-y-4 max-w-2xl mx-auto">
+                <p className="text-slate-500 font-medium text-lg leading-relaxed">
+                  Your menu and settings are safely saved, but editing and QR ordering are currently disabled.
+                </p>
+                <p className="text-slate-900 font-bold text-xl tracking-tight">
+                  Upgrade your account to continue using MyMenu.
                 </p>
               </div>
             </div>
+          </div>
 
+          {/* Pricing Section */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 animate-slide-up">
+            {/* Pro Plan */}
+            <div className="space-y-6 text-center md:text-left p-8 rounded-[2.5rem] hover:bg-slate-50 transition-colors group">
+              <div className="space-y-2">
+                <h3 className="text-[11px] font-black uppercase tracking-[0.4em] text-indigo-600">Professional</h3>
+                <div className="flex items-baseline justify-center md:justify-start gap-2">
+                  <span className="text-5xl font-black tracking-tighter text-slate-900">₱1,299</span>
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">One-time</span>
+                </div>
+              </div>
+              <ul className="space-y-3 text-sm font-bold text-slate-500">
+                <li className="flex items-center justify-center md:justify-start gap-3"><i className="fa-solid fa-check text-indigo-500"></i> Unlimited Menu Items</li>
+                <li className="flex items-center justify-center md:justify-start gap-3"><i className="fa-solid fa-check text-indigo-500"></i> Unlimited QR Nodes</li>
+                <li className="flex items-center justify-center md:justify-start gap-3"><i className="fa-solid fa-check text-indigo-500"></i> Real-time Console</li>
+                <li className="flex items-center justify-center md:justify-start gap-3"><i className="fa-solid fa-check text-indigo-500"></i> Lifetime Updates</li>
+              </ul>
+            </div>
+
+            {/* Enterprise Plan */}
+            <div className="space-y-6 text-center md:text-left p-8 rounded-[2.5rem] hover:bg-slate-50 transition-colors group">
+              <div className="space-y-2">
+                <h3 className="text-[11px] font-black uppercase tracking-[0.4em] text-slate-400">Enterprise</h3>
+                <div className="flex items-baseline justify-center md:justify-start gap-2">
+                  <span className="text-5xl font-black tracking-tighter text-slate-900">Custom</span>
+                </div>
+              </div>
+              <ul className="space-y-3 text-sm font-bold text-slate-500">
+                <li className="flex items-center justify-center md:justify-start gap-3"><i className="fa-solid fa-check text-slate-300"></i> Multi-branch Support</li>
+                <li className="flex items-center justify-center md:justify-start gap-3"><i className="fa-solid fa-check text-slate-300"></i> Custom Domain Integration</li>
+                <li className="flex items-center justify-center md:justify-start gap-3"><i className="fa-solid fa-check text-slate-300"></i> Priority 24/7 Support</li>
+                <li className="flex items-center justify-center md:justify-start gap-3"><i className="fa-solid fa-check text-slate-300"></i> Dedicated Account Manager</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* CTA Section */}
+          <div className="flex flex-col items-center gap-8 animate-slide-up delay-200">
+            <button 
+              onClick={() => setShowPaymentModal(true)}
+              className="w-full max-w-md py-6 bg-slate-900 text-white rounded-2xl font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-slate-900/20 hover:bg-slate-800 transition-all active:scale-[0.98] flex items-center justify-center gap-4 group"
+            >
+              <span>Upgrade Now</span>
+              <i className="fa-solid fa-arrow-right text-lg group-hover:translate-x-1 transition-transform"></i>
+            </button>
+            
+            <div className="flex items-center gap-8">
+              <button 
+                onClick={() => window.open('https://m.me/940288252493266', '_blank')}
+                className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-indigo-600 transition-colors flex items-center gap-2"
+              >
+                <i className="fa-brands fa-facebook-messenger text-sm"></i>
+                Messenger
+              </button>
+              <div className="w-1 h-1 bg-slate-200 rounded-full" />
+              <button 
+                onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Upgrade%20to%20Pro%20Plan'}
+                className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-indigo-600 transition-colors flex items-center gap-2"
+              >
+                <i className="fa-solid fa-envelope text-sm"></i>
+                Gmail
+              </button>
+            </div>
           </div>
         </div>
       </main>
