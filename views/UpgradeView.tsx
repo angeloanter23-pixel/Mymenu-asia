@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 interface UpgradeViewProps {
   onLogout: () => void;
@@ -7,6 +7,9 @@ interface UpgradeViewProps {
 }
 
 export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isExpired = true }) => {
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [selectedPayment, setSelectedPayment] = useState<'gcash' | 'maya' | null>(null);
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-jakarta selection:bg-indigo-100">
       {/* Header */}
@@ -93,19 +96,28 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
               <div className="space-y-4">
                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest text-center mb-2">Send proof of payment via messenger or Gmail</p>
                 <button 
-                  onClick={() => window.open('https://m.me/940288252493266', '_blank')}
+                  onClick={() => setShowPaymentModal(true)}
                   className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-900/40 hover:bg-indigo-500 transition-all active:scale-[0.98] flex items-center justify-center gap-3"
                 >
-                  <i className="fa-brands fa-facebook-messenger text-lg"></i>
-                  <span>Upgrade via Messenger</span>
+                  <i className="fa-solid fa-rocket text-lg"></i>
+                  <span>Upgrade Now</span>
                 </button>
-                <button 
-                  onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Upgrade%20to%20Pro%20Plan'}
-                  className="w-full py-5 bg-white/10 text-white border border-white/10 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-white/20 transition-all active:scale-[0.98] flex items-center justify-center gap-3"
-                >
-                  <i className="fa-solid fa-envelope text-lg"></i>
-                  <span>Upgrade via Gmail</span>
-                </button>
+                <div className="grid grid-cols-2 gap-3">
+                  <button 
+                    onClick={() => window.open('https://m.me/940288252493266', '_blank')}
+                    className="py-4 bg-white/10 text-white border border-white/10 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-white/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+                  >
+                    <i className="fa-brands fa-facebook-messenger"></i>
+                    <span>Messenger</span>
+                  </button>
+                  <button 
+                    onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Upgrade%20to%20Pro%20Plan'}
+                    className="py-4 bg-white/10 text-white border border-white/10 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-white/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+                  >
+                    <i className="fa-solid fa-envelope"></i>
+                    <span>Gmail</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -170,6 +182,78 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
       <footer className="py-8 text-center border-t border-slate-200/50 bg-white/50">
         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.3em]">© 2026 MYMENU.ASIA • ALL RIGHTS RESERVED</p>
       </footer>
+
+      {/* Payment Modal (Bottom Sheet) */}
+      {showPaymentModal && (
+        <div className="fixed inset-0 z-[3000] flex items-end justify-center font-jakarta">
+          <div onClick={() => setShowPaymentModal(false)} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" />
+          <div className="w-full max-w-xl bg-white rounded-t-[3rem] p-10 animate-slide-up relative shadow-2xl border-t border-slate-100">
+            <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8" />
+            
+            <div className="space-y-8">
+              <div className="text-center space-y-2">
+                <h3 className="text-2xl font-black uppercase tracking-tight">Upgrade to Pro</h3>
+                <p className="text-slate-500 text-sm font-medium">Select your preferred payment method</p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <button 
+                  onClick={() => setSelectedPayment('gcash')}
+                  className={`p-8 rounded-3xl border flex flex-col items-center gap-4 group transition-all ${selectedPayment === 'gcash' ? 'bg-blue-50 border-blue-200' : 'bg-slate-50 border-slate-100 hover:border-blue-200'}`}
+                >
+                  <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-blue-100 group-hover:scale-110 transition-transform">
+                    G
+                  </div>
+                  <span className="text-[11px] font-black uppercase tracking-widest text-blue-600">GCash</span>
+                </button>
+                <button 
+                  onClick={() => setSelectedPayment('maya')}
+                  className={`p-8 rounded-3xl border flex flex-col items-center gap-4 group transition-all ${selectedPayment === 'maya' ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-100 hover:border-emerald-200'}`}
+                >
+                  <div className="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-emerald-100 group-hover:scale-110 transition-transform">
+                    M
+                  </div>
+                  <span className="text-[11px] font-black uppercase tracking-widest text-emerald-600">Maya</span>
+                </button>
+              </div>
+
+              {selectedPayment && (
+                <div className="p-6 bg-indigo-50 rounded-3xl border border-indigo-100 animate-fade-in space-y-4">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Account Details</p>
+                    <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${selectedPayment === 'gcash' ? 'bg-blue-100 text-blue-600' : 'bg-emerald-100 text-emerald-600'}`}>
+                      {selectedPayment}
+                    </span>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-xl font-black text-slate-900 tracking-tight">0929 375 9739</p>
+                    <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest">Angelo Anter</p>
+                  </div>
+                  <div className="pt-4 border-t border-indigo-100">
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-relaxed">
+                      Send proof of payment via messenger or Gmail
+                    </p>
+                    <div className="grid grid-cols-2 gap-3 mt-4">
+                      <button 
+                        onClick={() => window.open('https://m.me/940288252493266', '_blank')}
+                        className="py-3 bg-indigo-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-indigo-100"
+                      >
+                        Messenger
+                      </button>
+                      <button 
+                        onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Pro%20Upgrade%20Payment'}
+                        className="py-3 bg-white text-indigo-600 border border-indigo-100 rounded-xl font-black text-[10px] uppercase tracking-widest"
+                      >
+                        Gmail
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
       
       <style>{`
         @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
