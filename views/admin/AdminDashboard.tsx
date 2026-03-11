@@ -368,7 +368,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
   }
 
   if (isTrialExpired) {
-    return <UpgradeView onLogout={onLogout} />;
+    return <UpgradeView onLogout={onLogout} isExpired={true} />;
+  }
+
+  if (showUpgradeModal) {
+    return <UpgradeView onLogout={onLogout} onBack={() => setShowUpgradeModal(false)} isExpired={false} />;
   }
 
   return (
@@ -443,141 +447,6 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
           onUnderstand={() => setShowRestrictModal(false)}
           onCreateMenu={onNavigateToCreateMenu}
         />
-      )}
-      {showUpgradeModal && (
-        <div className="fixed inset-0 z-[2000] flex items-end md:items-center justify-center p-4">
-            <div onClick={() => { setShowUpgradeModal(false); setUpgradeStep('pricing'); }} className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" />
-            <div className={`w-full ${upgradeStep === 'pricing' ? 'max-w-4xl' : 'max-w-lg'} bg-white rounded-[2rem] p-6 md:p-8 animate-slide-up relative max-h-[90vh] overflow-y-auto no-scrollbar`}>
-                <button onClick={() => { setShowUpgradeModal(false); setUpgradeStep('pricing'); }} className="absolute top-4 right-4 text-slate-400 hover:text-slate-900 z-10 w-8 h-8 flex items-center justify-center bg-slate-100 rounded-full"><i className="fa-solid fa-xmark"></i></button>
-                
-                {upgradeStep === 'pricing' && (
-                    <div className="space-y-8">
-                        <div className="text-center space-y-2">
-                            <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Select a Plan</h3>
-                            <p className="text-slate-500 text-sm font-medium">Flexible for every kitchen.</p>
-                        </div>
-                        
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {/* Professional Plan */}
-                            <div className="p-8 rounded-[2rem] bg-slate-900 text-white border border-slate-900 shadow-2xl flex flex-col justify-between relative overflow-hidden">
-                                <div className="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1 rounded-bl-xl">Popular</div>
-                                <div>
-                                    <h4 className="text-[13px] font-black uppercase tracking-[0.3em] mb-4 opacity-60">Professional</h4>
-                                    <div className="mb-6">
-                                        <span className="text-4xl font-black tracking-tighter">₱1,299</span>
-                                        <span className="text-xs font-bold opacity-40 ml-2">/ one-time</span>
-                                    </div>
-                                    <p className="text-sm font-medium mb-8 leading-relaxed text-slate-400">Our most popular lifetime license for individual venues.</p>
-                                    <ul className="space-y-4">
-                                        {["Unlimited Table Nodes", "AI Concierge Access", "Priority Staff Messaging", "Sales Insights Hub"].map((f, j) => (
-                                            <li key={j} className="flex items-center gap-3 text-[13px] font-bold">
-                                                <i className="fa-solid fa-circle-check text-xs text-indigo-400"></i>
-                                                {f}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                                <button 
-                                    onClick={() => setUpgradeStep('payment')}
-                                    className="w-full py-4 rounded-xl font-black uppercase text-[11px] tracking-widest mt-10 transition-all active:scale-95 bg-white text-slate-900 hover:bg-slate-100"
-                                >
-                                    Get Lifetime Access
-                                </button>
-                            </div>
-
-                            {/* Enterprise Plan */}
-                            <div className="p-8 rounded-[2rem] bg-white text-slate-900 border border-slate-200 shadow-sm flex flex-col justify-between">
-                                <div>
-                                    <h4 className="text-[13px] font-black uppercase tracking-[0.3em] mb-4 opacity-60">Enterprise</h4>
-                                    <div className="mb-6">
-                                        <span className="text-4xl font-black tracking-tighter">Custom</span>
-                                    </div>
-                                    <p className="text-sm font-medium mb-8 leading-relaxed text-slate-500">For chains, franchises, and luxury hospitality groups.</p>
-                                    <ul className="space-y-4">
-                                        {["Custom Domain", "Custom Designer", "Multi-branch Management", "Dedicated Support Node", "Custom API Access"].map((f, j) => (
-                                            <li key={j} className="flex items-center gap-3 text-[13px] font-bold">
-                                                <i className="fa-solid fa-circle-check text-xs text-emerald-500"></i>
-                                                {f}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                                <button 
-                                    onClick={() => {
-                                        const subject = encodeURIComponent("Enterprise Inquiry: mymenu.asia");
-                                        const body = encodeURIComponent("Hello Mymenu Team,\n\nI am interested in the Enterprise plan for my business. I would like to discuss custom domains and designer options.\n\nBusiness Name:\nContact Number:");
-                                        window.location.href = `mailto:geloelolo@gmail.com?subject=${subject}&body=${body}`;
-                                    }}
-                                    className="w-full py-4 rounded-xl font-black uppercase text-[11px] tracking-widest mt-10 transition-all active:scale-95 bg-slate-900 text-white hover:bg-black"
-                                >
-                                    Contact Us Now
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                )}
-
-                {upgradeStep === 'payment' && (
-                    <div className="space-y-6">
-                        <button onClick={() => setUpgradeStep('pricing')} className="text-slate-400 hover:text-slate-900 text-sm font-bold flex items-center gap-2 mb-4">
-                            <i className="fa-solid fa-arrow-left"></i> Back
-                        </button>
-                        <h3 className="text-2xl font-black uppercase tracking-tight text-center">Payment Method</h3>
-                        <p className="text-slate-500 text-sm text-center">Please send ₱1,299 to any of the following accounts:</p>
-                        
-                        <div className="space-y-4">
-                            <div className="p-4 border-2 border-slate-100 rounded-2xl">
-                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">GCash</p>
-                                <p className="font-bold text-lg">0912 345 6789</p>
-                                <p className="text-sm text-slate-500">Juan Dela Cruz</p>
-                            </div>
-                            <div className="p-4 border-2 border-slate-100 rounded-2xl">
-                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">BDO (Bank Transfer)</p>
-                                <p className="font-bold text-lg">0012 3456 7890</p>
-                                <p className="text-sm text-slate-500">Juan Dela Cruz</p>
-                            </div>
-                        </div>
-
-                        <button 
-                            onClick={() => setUpgradeStep('contact')}
-                            className="w-full py-4 bg-indigo-600 text-white rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-700 transition-colors"
-                        >
-                            I have made the payment
-                        </button>
-                    </div>
-                )}
-
-                {upgradeStep === 'contact' && (
-                    <div className="text-center space-y-6">
-                        <button onClick={() => setUpgradeStep('payment')} className="absolute top-8 left-8 text-slate-400 hover:text-slate-900 text-sm font-bold flex items-center gap-2">
-                            <i className="fa-solid fa-arrow-left"></i>
-                        </button>
-                        <div className="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i className="fa-solid fa-receipt text-2xl"></i>
-                        </div>
-                        <h3 className="text-2xl font-black uppercase tracking-tight">Send Proof of Payment</h3>
-                        <p className="text-slate-500 text-sm">Please send us a screenshot of your transaction to activate your Pro account.</p>
-                        
-                        <div className="grid grid-cols-2 gap-4 pt-4">
-                            <button 
-                                onClick={() => window.open('https://m.me/940288252493266', '_blank')}
-                                className="p-4 border-2 border-slate-100 rounded-2xl hover:border-[#0084FF] hover:bg-[#0084FF]/5 transition-colors group flex flex-col items-center gap-3"
-                            >
-                                <i className="fa-brands fa-facebook-messenger text-3xl text-slate-300 group-hover:text-[#0084FF] transition-colors"></i>
-                                <span className="font-bold text-sm text-slate-600 group-hover:text-[#0084FF]">Messenger</span>
-                            </button>
-                            <button 
-                                onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Pro%20Upgrade%20Payment'}
-                                className="p-4 border-2 border-slate-100 rounded-2xl hover:border-rose-500 hover:bg-rose-50 transition-colors group flex flex-col items-center gap-3"
-                            >
-                                <i className="fa-solid fa-envelope text-3xl text-slate-300 group-hover:text-rose-500 transition-colors"></i>
-                                <span className="font-bold text-sm text-slate-600 group-hover:text-rose-500">Email</span>
-                            </button>
-                        </div>
-                    </div>
-                )}
-            </div>
-        </div>
       )}
     </div>
   );
