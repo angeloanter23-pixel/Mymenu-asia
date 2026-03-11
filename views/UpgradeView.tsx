@@ -49,7 +49,7 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
       <main className="flex-1 flex flex-col items-center">
         {/* Hero Section */}
         <section className="w-full py-20 px-6 bg-white">
-          <div className="max-w-4xl mx-auto space-y-12">
+          <div className="max-w-4xl mx-auto">
             <div className="text-left space-y-6 animate-fade-in">
               <div className="space-y-4">
                 <div className="inline-block">
@@ -64,120 +64,6 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
                   </p>
                 </div>
               </div>
-            </div>
-
-            <div className="pt-12 border-t border-slate-100">
-              <div className="space-y-4">
-                <h3 className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.5em]">Platform Evolution</h3>
-                <h4 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 leading-[1.1]">
-                  The future of <br/> dining. Simple. Seamless.
-                </h4>
-                <p className="text-slate-500 font-medium text-base leading-relaxed max-w-xl">
-                  MyMenu lets your customers scan a QR code at the table, view the menu, and order using their phone—no app needed.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Workflow Section */}
-        <section className="w-full py-24 px-6 bg-slate-50">
-          <div className="max-w-4xl mx-auto space-y-16">
-            <div className="text-left space-y-4">
-              <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">The Workflow</h3>
-              <h4 className="text-3xl font-bold tracking-tight text-slate-900">Four Steps to Success.</h4>
-              <p className="text-slate-500 font-medium text-sm">Modernize your hospitality workflow with precise integration.</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              {[
-                { id: '01', title: 'Create Menu', desc: 'Add your dishes, prices, and categories to your digital catalog.' },
-                { id: '02', title: 'Generate QR Code', desc: 'Create unique digital identifiers for every table in your venue.' },
-                { id: '03', title: 'Place QR on Table', desc: 'Print your custom codes and display them at physical table locations.' },
-                { id: '04', title: 'Scan and Order', desc: 'Guests scan the table code to instantly see your menu and place orders.' }
-              ].map((step) => (
-                <div key={step.id} className="space-y-4 group">
-                  <span className="text-4xl font-black text-slate-200 group-hover:text-indigo-600 transition-colors duration-500">{step.id}</span>
-                  <h5 className="text-xl font-bold text-slate-900">{step.title}</h5>
-                  <p className="text-slate-500 text-sm leading-relaxed">{step.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Trust Network */}
-        <section className="w-full py-24 px-6 bg-white">
-          <div className="max-w-4xl mx-auto space-y-16">
-            <div className="text-left space-y-4">
-              <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">Trust Network</h3>
-              <h4 className="text-3xl font-bold tracking-tight text-slate-900">Merchant Voices.</h4>
-            </div>
-
-            <div className="p-12 bg-slate-900 rounded-[3rem] text-white space-y-8 relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-10">
-                <i className="fa-solid fa-quote-right text-9xl"></i>
-              </div>
-              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-400">SEOUL</p>
-              <p className="text-2xl md:text-3xl font-medium leading-relaxed italic">
-                “Setup took 15 minutes. Our younger guests love the digital experience and the AI Concierge.”
-              </p>
-              <div className="pt-8 border-t border-white/10 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center font-bold">MK</div>
-                <div>
-                  <p className="font-bold">Min-ji Kim</p>
-                  <p className="text-xs text-slate-400">Han Cafe</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Global Presence */}
-        <section className="w-full py-24 px-6 bg-slate-50">
-          <div className="max-w-4xl mx-auto space-y-16">
-            <div className="text-left space-y-4">
-              <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">Global Presence</h3>
-              <h4 className="text-3xl font-bold tracking-tight text-slate-900">Top countries using MyMenu.</h4>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {[
-                { region: 'Philippines', growth: '+124%' },
-                { region: 'South Korea', growth: '+82%' },
-                { region: 'Singapore', growth: '+45%' },
-                { region: 'United Arab Emirates', growth: '+38%' }
-              ].map((item) => (
-                <div key={item.region} className="p-8 bg-white rounded-3xl border border-slate-100 space-y-2">
-                  <p className="font-bold text-slate-900">{item.region}</p>
-                  <p className="text-xs font-black text-emerald-500 uppercase tracking-widest">{item.growth}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Experience Demo */}
-        <section className="w-full py-24 px-6 bg-white">
-          <div className="max-w-4xl mx-auto text-center space-y-12">
-            <div className="space-y-4">
-              <h3 className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.5em]">Experience Demo</h3>
-              <h4 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">See it in action.</h4>
-            </div>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-              <button 
-                onClick={() => window.location.href = '/demo'}
-                className="w-full md:w-auto px-12 py-5 bg-slate-900 text-white rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-black transition-all active:scale-95 shadow-xl shadow-slate-200"
-              >
-                Launch Demo Menu
-              </button>
-              <button 
-                onClick={() => window.location.href = '/'}
-                className="w-full md:w-auto px-12 py-5 bg-white text-slate-900 border-2 border-slate-100 rounded-2xl font-black text-[11px] uppercase tracking-widest hover:border-slate-900 transition-all active:scale-95"
-              >
-                Create Your Menu
-              </button>
             </div>
           </div>
         </section>
@@ -263,93 +149,19 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
         {/* Support Hub / FAQ */}
         <section className="w-full py-24 px-6 bg-white">
           <div className="max-w-4xl mx-auto space-y-16">
-            <div className="text-left space-y-4">
-              <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">Support Hub</h3>
-              <h4 className="text-3xl font-bold tracking-tight text-slate-900">Questions & Answers.</h4>
-            </div>
-
-            <div className="space-y-4">
-              {[
-                "How does the ordering process work?",
-                "Can I manage multiple restaurant branches?",
-                "What payment methods are supported?",
-                "Is there any hardware required?",
-                "Can I customize the menu design?"
-              ].map((q, i) => (
-                <div key={i} className="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between cursor-pointer hover:bg-slate-100 transition-colors">
-                  <span className="font-bold text-slate-700">{q}</span>
-                  <i className="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
-                </div>
-              ))}
-            </div>
-
             <div className="p-10 bg-indigo-50 rounded-[2.5rem] border border-indigo-100 text-center space-y-6">
               <h5 className="text-xl font-bold text-slate-900">Still have questions?</h5>
               <p className="text-slate-500 text-sm">Our specialists are here to help you get started.</p>
-              <button className="px-8 py-4 bg-indigo-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-indigo-100">
+              <button 
+                onClick={() => window.location.href = 'mailto:support@mymenu.asia'}
+                className="px-8 py-4 bg-indigo-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-indigo-100"
+              >
                 Contact Support
               </button>
             </div>
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="py-20 px-6 bg-slate-900 text-white">
-        <div className="max-w-4xl mx-auto space-y-16">
-          <div className="flex flex-col md:flex-row justify-between gap-12">
-            <div className="space-y-6 max-w-xs">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white p-2">
-                  <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/logo/logo.png" alt="MyMenu.asia Logo" className="w-full h-full object-contain" />
-                </div>
-                <h1 className="font-bold text-xl tracking-tight">mymenu.asia</h1>
-              </div>
-              <p className="text-slate-400 text-sm leading-relaxed">
-                Building intelligent digital infrastructure for modern hospitality across Asia and beyond.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-12">
-              <div className="space-y-4">
-                <h6 className="text-[10px] font-black uppercase tracking-widest text-indigo-400">Platform</h6>
-                <ul className="space-y-2 text-sm text-slate-400 font-medium">
-                  <li>Sandbox</li>
-                  <li>Pricing</li>
-                  <li>Investment</li>
-                  <li>Enterprise</li>
-                  <li>Shop</li>
-                </ul>
-              </div>
-              <div className="space-y-4">
-                <h6 className="text-[10px] font-black uppercase tracking-widest text-indigo-400">Resources</h6>
-                <ul className="space-y-2 text-sm text-slate-400 font-medium">
-                  <li>Careers</li>
-                  <li>Guides</li>
-                  <li>Case Studies</li>
-                  <li>Help Center</li>
-                </ul>
-              </div>
-              <div className="space-y-4">
-                <h6 className="text-[10px] font-black uppercase tracking-widest text-indigo-400">Corporate</h6>
-                <ul className="space-y-2 text-sm text-slate-400 font-medium">
-                  <li>Privacy</li>
-                  <li>Terms</li>
-                  <li>Node Registry</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-            <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.4em]">© 2025 MYMENU.ASIA • PLATINUM DIGITAL CORE</p>
-            <div className="flex items-center gap-4">
-              <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Global Status: Operational</span>
-            </div>
-          </div>
-        </div>
-      </footer>
 
       {/* Step 1: Payment Method Modal */}
       {showPaymentModal && (
