@@ -4,9 +4,17 @@ interface UpgradeViewProps {
   onLogout: () => void;
   onBack?: () => void;
   isExpired?: boolean;
+  title?: string;
+  subtitle?: string;
 }
 
-export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isExpired = true }) => {
+export const UpgradeView: React.FC<UpgradeViewProps> = ({ 
+  onLogout, 
+  onBack, 
+  isExpired = true,
+  title = "Your 24-hour trial has ended.",
+  subtitle = "Your menu and settings are safely saved, but editing and QR ordering are currently disabled. Upgrade your account to continue using MyMenu."
+}) => {
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showProofModal, setShowProofModal] = useState(false);
   const [selectedPayment, setSelectedPayment] = useState<'gcash' | 'maya' | null>(null);
@@ -54,13 +62,13 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
               <div className="space-y-4">
                 <div className="inline-block">
                   <h2 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight">
-                    Your 24-hour trial has ended.
+                    {title}
                   </h2>
                   <div className="h-1.5 w-20 bg-indigo-600 rounded-full mt-4" />
                 </div>
                 <div className="space-y-4">
                   <p className="text-slate-500 font-medium text-lg leading-relaxed max-w-2xl">
-                    Your menu and settings are safely saved, but editing and QR ordering are currently disabled. Upgrade your account to continue using MyMenu.
+                    {subtitle}
                   </p>
                 </div>
               </div>

@@ -368,11 +368,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
   }
 
   if (isTrialExpired) {
-    return <UpgradeView onLogout={onLogout} isExpired={true} />;
+    return <UpgradeView onLogout={onLogout} isExpired={true} title="Your 24-hour trial has ended." subtitle="Your menu and settings are safely saved, but editing and QR ordering are currently disabled. Upgrade your account to continue using MyMenu." />;
   }
 
   if (showUpgradeModal) {
-    return <UpgradeView onLogout={onLogout} onBack={() => setShowUpgradeModal(false)} isExpired={false} />;
+    return <UpgradeView onLogout={onLogout} onBack={() => setShowUpgradeModal(false)} isExpired={false} title="Upgrade your plan" subtitle="Choose the plan that fits your business needs." />;
   }
 
   return (

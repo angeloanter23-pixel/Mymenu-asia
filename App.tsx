@@ -55,7 +55,7 @@ export default function App() {
   const [categories, setCategories] = useState<Category[]>(defaultMenu.categories as Category[]);
   const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
   const [isBooting, setIsBooting] = useState(true);
-  const [isRestaurantInactive, setIsRestaurantInactive] = useState(false);
+  const [inactiveReason, setInactiveReason] = useState<string | null>(null);
   const [showInactiveUpgradeModal, setShowInactiveUpgradeModal] = useState(false);
   const [inactiveUpgradeStep, setInactiveUpgradeStep] = useState<'options' | 'details'>('options');
   const [selectedPayment, setSelectedPayment] = useState<'gcash' | 'maya' | null>(null);
@@ -197,7 +197,7 @@ export default function App() {
                 if (details.restaurant?.account_type === 'trial' && details.restaurant?.trial_end_at) {
                     const end = new Date(details.restaurant.trial_end_at).getTime();
                     if (Date.now() > end) {
-                        setIsRestaurantInactive(true);
+                        setInactiveReason('trial_ended');
                         setCurrentView('menu');
                         return;
                     }
@@ -247,10 +247,15 @@ export default function App() {
              const restaurant = await MenuService.getRestaurantBySlug(path);
              if (restaurant) {
                  // Check trial status
+                 if (restaurant.status === 'inactive') {
+                     setInactiveReason('menu_inactive');
+                     setCurrentView('menu');
+                     return;
+                 }
                  if (restaurant.account_type === 'trial' && restaurant.trial_end_at) {
                      const end = new Date(restaurant.trial_end_at).getTime();
                      if (Date.now() > end) {
-                         setIsRestaurantInactive(true);
+                         setInactiveReason('trial_ended');
                          setCurrentView('menu'); // We'll show the inactive message in the menu view or a separate one
                          return;
                      }
@@ -295,7 +300,7 @@ export default function App() {
                 if (restData.account_type === 'trial' && restData.trial_end_at) {
                     const end = new Date(restData.trial_end_at).getTime();
                     if (Date.now() > end) {
-                        setIsRestaurantInactive(true);
+                        setInactiveReason('trial_ended');
                         setCurrentView('menu');
                         return;
                     }
@@ -346,7 +351,7 @@ export default function App() {
           if (restaurant && restaurant.account_type === 'trial' && restaurant.trial_end_at) {
             const end = new Date(restaurant.trial_end_at).getTime();
             if (Date.now() > end) {
-              setIsRestaurantInactive(true);
+              setInactiveReason('trial_ended');
             }
           }
         } catch (e) {
@@ -535,10 +540,12 @@ export default function App() {
       case 'articles': return <ArticlesView onBack={() => navigateTo('landing')} />;
       case 'article': return <ArticleViewer id={selectedArticleId} onBack={() => navigateTo('articles')} />;
       case 'menu': 
-        if (isRestaurantInactive) {
+        if (inactiveReason) {
           return (
             <UpgradeView 
               isExpired={true}
+              title={inactiveReason === 'trial_ended' ? "Your 24-hour trial has ended." : "Digital menu inactive."}
+              subtitle={inactiveReason === 'trial_ended' ? "Your menu and settings are safely saved, but editing and QR ordering are currently disabled. Upgrade your account to continue using MyMenu." : "The digital menu for this restaurant is currently inactive."}
               onLogout={async () => {
                 await supabase.auth.signOut();
                 window.location.href = '/';
@@ -566,10 +573,12 @@ export default function App() {
       case 'sign-up': return <SignUpView onBack={() => navigateTo('affiliate-auth')} onComplete={() => navigateTo('admin')} />;
       case 'create-restaurant': return <AdminView menuItems={menuItems} setMenuItems={setMenuItems} categories={categories} setCategories={setCategories} feedbacks={feedbacks} setFeedbacks={setFeedbacks} salesHistory={[]} setSalesHistory={() => {}} adminCreds={{}} setAdminCreds={() => {}} onExit={() => navigateTo('landing')} onLogoUpdate={() => {}} onThemeUpdate={applyTheme} appTheme={appTheme} onOpenFAQ={() => navigateTo('admin-faq')} onBackToMenu={() => navigateTo('landing')} onNavigateToCreateMenu={() => { setActiveSession(null); navigateTo('admin'); }} onNavigateToCreateRestaurant={(userId, email) => navigateTo('create-restaurant')} onLoginSuccess={(restaurantId, restaurantName) => { syncDatabaseData(restaurantId); console.log("Logged in to:", restaurantName); }} isDemo={activeSession?.id?.startsWith('demo-')} />;
       case 'admin': 
-        if (isRestaurantInactive) {
+        if (inactiveReason) {
           return (
             <UpgradeView 
               isExpired={true}
+              title={inactiveReason === 'trial_ended' ? "Your 24-hour trial has ended." : "Digital menu inactive."}
+              subtitle={inactiveReason === 'trial_ended' ? "Your menu and settings are safely saved, but editing and QR ordering are currently disabled. Upgrade your account to continue using MyMenu." : "The digital menu for this restaurant is currently inactive."}
               onLogout={async () => {
                 await supabase.auth.signOut();
                 window.location.href = '/';
@@ -587,9 +596,9 @@ export default function App() {
   return (
     <div className={`min-h-screen relative overflow-x-hidden ${['landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance'].includes(currentView) ? '' : ['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) ? 'w-full bg-[#F2F2F7]' : 'md:max-w-none md:mx-0 md:shadow-none max-w-xl mx-auto shadow-2xl bg-white'}`}>
       <style>{`.menu-theme-container { --brand-primary: ${appTheme.primary_color}; --brand-secondary: ${appTheme.secondary_color}; font-family: '${appTheme.font_family}', sans-serif !important; }`}</style>
-      {!isRestaurantInactive && <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} onNavigate={navigateTo} currentView={currentView} isDemo={activeSession?.id?.startsWith('demo-')} />}
+      {!inactiveReason && <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} onNavigate={navigateTo} currentView={currentView} isDemo={activeSession?.id?.startsWith('demo-')} />}
       <div className={!['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) ? `menu-theme-container min-h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden` : 'min-h-screen flex flex-col'}>
-        {!isRestaurantInactive && !['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) && (
+        {!inactiveReason && !['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) && (
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
             
             {/* Top Middle - Right - Blue - Hidden on mobile */}
@@ -614,13 +623,13 @@ export default function App() {
         )}
         <VariationDrawer item={activeVariantSource} variants={menuItems.filter(i => i.parent_id === activeVariantSource?.id)} isOpen={!!activeVariantSource} onClose={() => setActiveVariantSource(null)} onSelect={(v) => { setActiveVariantSource(null); setSelectedItem(v); }} />
         <SupportHub isOpen={isSupportHubOpen} onClose={() => setIsSupportHubOpen(false)} menuItems={menuItems} restaurantId={activeSession?.restaurant_id || ''} tableNumber={activeSession?.label || 'Walk-in'} sessionId={activeSession?.id} qrToken={activeSession?.qr_token} onScanQR={() => { setIsSupportHubOpen(false); navigateTo('qr-verify'); }} onCreateMenu={() => { setIsSupportHubOpen(false); setActiveSession(null); navigateTo('admin'); }} />
-        {!isRestaurantInactive && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'demo', 'articles', 'article', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) && (
+        {!inactiveReason && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'demo', 'articles', 'article', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) && (
           <Navbar logo={appTheme.logo_url || null} onMenuClick={() => setIsSidebarOpen(true)} onCartClick={() => navigateTo('cart')} onLogoClick={() => navigateTo('menu')} onImport={() => {}} currentView={currentView} cartCount={cart.length} />
         )}
-        <main className={`animate-fade-in flex-1 ${!isRestaurantInactive && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'demo', 'articles', 'article', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) ? 'pb-24' : ''}`}>
+        <main className={`animate-fade-in flex-1 ${!inactiveReason && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'demo', 'articles', 'article', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) ? 'pb-24' : ''}`}>
           {renderView()}
         </main>
-        {!isRestaurantInactive && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'demo', 'articles', 'article', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) && (
+        {!inactiveReason && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'demo', 'articles', 'article', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) && (
           <BottomNav currentView={currentView} onNavigate={navigateTo} onSupportClick={() => setIsSupportHubOpen(true)} isSupportOpen={isSupportHubOpen} cartCount={cart.length} />
         )}
       </div>
