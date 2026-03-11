@@ -78,69 +78,85 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
               </div>
             </header>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Professional Plan */}
-              <div className="p-10 rounded-[2.5rem] bg-slate-900 text-white border border-slate-900 shadow-2xl flex flex-col justify-between min-h-[550px]">
-                <div>
-                  <h4 className="text-[11px] font-black uppercase tracking-[0.3em] mb-8 text-indigo-400">Professional</h4>
-                  <div className="mb-8">
-                    <span className="text-5xl font-black tracking-tighter">₱499</span>
-                    <span className="text-xs font-bold opacity-40 ml-2">/ one-time</span>
-                  </div>
-                  <p className="text-sm font-medium mb-10 text-slate-400 leading-relaxed">
-                    Our most popular lifetime license for individual venues.
-                  </p>
-                  <ul className="space-y-5">
-                    {[
-                      "AI Concierge Access",
-                      "50 qr code for tables",
-                      "Priority Staff Messaging",
-                      "Sales Insights Hub"
-                    ].map((f, j) => (
-                      <li key={j} className="flex items-center gap-3 text-[13px] font-bold">
-                        <i className="fa-solid fa-circle-check text-indigo-400"></i>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <button 
-                  onClick={() => setShowPaymentModal(true)}
-                  className="w-full py-5 bg-white text-slate-900 rounded-2xl font-black uppercase text-[11px] tracking-widest mt-12 hover:bg-slate-100 transition-all active:scale-95"
+            <div className="flex flex-col gap-8">
+              {/* Horizontal Scrollable Container */}
+              <div className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory no-scrollbar">
+                {/* Professional Plan */}
+                <div 
+                  className={`p-10 rounded-[2.5rem] border-2 cursor-pointer transition-all flex flex-col justify-between min-w-[320px] md:min-w-[400px] snap-center ${selectedPlan === 'pro' ? 'bg-slate-900 text-white border-slate-900 shadow-2xl' : 'bg-white text-slate-900 border-slate-100 shadow-sm hover:shadow-lg'}`}
+                  onClick={() => setSelectedPlan('pro')}
                 >
-                  Get Lifetime Access
-                </button>
+                  <div>
+                    <h4 className={`text-[11px] font-black uppercase tracking-[0.3em] mb-8 ${selectedPlan === 'pro' ? 'text-indigo-400' : 'text-slate-400'}`}>Professional</h4>
+                    <div className="mb-8">
+                      <span className="text-5xl font-black tracking-tighter">₱499</span>
+                      <span className="text-xs font-bold opacity-40 ml-2">/ one-time</span>
+                    </div>
+                    <p className={`text-sm font-medium mb-10 leading-relaxed ${selectedPlan === 'pro' ? 'text-slate-400' : 'text-slate-500'}`}>
+                      Our most popular lifetime license for individual venues.
+                    </p>
+                    <ul className="space-y-5">
+                      {[
+                        "AI Concierge Access",
+                        "50 qr code for tables",
+                        "Priority Staff Messaging",
+                        "Sales Insights Hub"
+                      ].map((f, j) => (
+                        <li key={j} className="flex items-center gap-3 text-[13px] font-bold">
+                          <i className={`fa-solid fa-circle-check ${selectedPlan === 'pro' ? 'text-indigo-400' : 'text-emerald-500'}`}></i>
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Enterprise Plan */}
+                <div 
+                  className={`p-10 rounded-[2.5rem] border-2 cursor-pointer transition-all flex flex-col justify-between min-w-[320px] md:min-w-[400px] snap-center ${selectedPlan === 'enterprise' ? 'bg-slate-900 text-white border-slate-900 shadow-2xl' : 'bg-white text-slate-900 border-slate-100 shadow-sm hover:shadow-lg'}`}
+                  onClick={() => setSelectedPlan('enterprise')}
+                >
+                  <div>
+                    <h4 className={`text-[11px] font-black uppercase tracking-[0.3em] mb-8 ${selectedPlan === 'enterprise' ? 'text-indigo-400' : 'text-slate-400'}`}>Enterprise</h4>
+                    <div className="mb-8">
+                      <span className="text-5xl font-black tracking-tighter">Custom</span>
+                    </div>
+                    <p className={`text-sm font-medium mb-10 leading-relaxed ${selectedPlan === 'enterprise' ? 'text-slate-400' : 'text-slate-500'}`}>
+                      For chains, franchises, and luxury hospitality groups.
+                    </p>
+                    <ul className="space-y-5">
+                      {[
+                        "Custom Domain",
+                        "Custom Designer",
+                        "Dedicated Support Node"
+                      ].map((f, j) => (
+                        <li key={j} className="flex items-center gap-3 text-[13px] font-bold">
+                          <i className={`fa-solid fa-circle-check ${selectedPlan === 'enterprise' ? 'text-indigo-400' : 'text-emerald-500'}`}></i>
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
 
-              {/* Enterprise Plan */}
-              <div className="p-10 rounded-[2.5rem] bg-white text-slate-900 border border-slate-100 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between min-h-[550px]">
-                <div>
-                  <h4 className="text-[11px] font-black uppercase tracking-[0.3em] mb-8 text-slate-400">Enterprise</h4>
-                  <div className="mb-8">
-                    <span className="text-5xl font-black tracking-tighter">Custom</span>
-                  </div>
-                  <p className="text-sm font-medium mb-10 text-slate-500 leading-relaxed">
-                    For chains, franchises, and luxury hospitality groups.
-                  </p>
-                  <ul className="space-y-5">
-                    {[
-                      "Custom Domain",
-                      "Custom Designer",
-                      "Dedicated Support Node"
-                    ].map((f, j) => (
-                      <li key={j} className="flex items-center gap-3 text-[13px] font-bold">
-                        <i className="fa-solid fa-circle-check text-emerald-500"></i>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <button 
-                  onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Enterprise%20Inquiry'}
-                  className="w-full py-5 bg-slate-900 text-white rounded-2xl font-black uppercase text-[11px] tracking-widest mt-12 hover:bg-black transition-all active:scale-95"
-                >
-                  Contact Us Now
-                </button>
+              {/* CTA based on selection */}
+              <div className="flex justify-center">
+                {selectedPlan === 'pro' ? (
+                  <button 
+                    onClick={() => setShowPaymentModal(true)}
+                    className="w-full md:w-auto px-16 py-6 bg-indigo-600 text-white rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-indigo-700 transition-all active:scale-95 shadow-xl shadow-indigo-200"
+                  >
+                    Get Lifetime Access
+                  </button>
+                ) : (
+                  <button 
+                    onClick={() => window.location.href = 'mailto:geloelolo@gmail.com?subject=Enterprise%20Inquiry'}
+                    className="w-full md:w-auto px-16 py-6 bg-slate-900 text-white rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-black transition-all active:scale-95 shadow-xl shadow-slate-200"
+                  >
+                    Contact Us Now
+                  </button>
+                )}
               </div>
             </div>
           </div>
