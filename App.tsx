@@ -43,9 +43,14 @@ import { defaultMenu } from './src/data/defaultMenu';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<ViewState>(() => {
-    const path = window.location.pathname.replace('/', '');
-    if (['upgrade', 'trial-end', 'inactive'].includes(path)) {
-        return path as ViewState;
+    const path = window.location.pathname;
+    if (path.includes('/trial-ended')) return 'trial-end';
+    if (path.includes('/inactive')) return 'inactive';
+    if (path.includes('/upgrade')) return 'upgrade';
+    
+    const simplePath = path.replace('/', '');
+    if (['upgrade', 'trial-end', 'inactive'].includes(simplePath)) {
+        return simplePath as ViewState;
     }
     return 'landing';
   });
