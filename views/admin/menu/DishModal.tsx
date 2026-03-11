@@ -217,7 +217,7 @@ const DishModal: React.FC<DishModalProps> = ({
                             />
                           </div>
                           <span className="text-[10px] font-black text-white uppercase tracking-widest drop-shadow-md">
-                            Uploading {uploadProgress}%
+                            {uploadProgress === 100 ? 'Processing...' : `Uploading ${uploadProgress}%`}
                           </span>
                         </div>
                       )}

@@ -116,6 +116,7 @@ const AdminMenu: React.FC<AdminMenuProps> = ({ items, setItems, cats, setCats, m
           formData.imageFile,
           (percent) => setUploadProgress(percent)
         );
+        setUploadProgress(null);
       }
 
       const itemPayload: any = {

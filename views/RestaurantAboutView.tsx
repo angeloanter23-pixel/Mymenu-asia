@@ -325,7 +325,7 @@ const RestaurantAboutView: React.FC = () => {
           <FeedbackList feedback={feedback} onEdit={handleEditFeedback} onDelete={handleDeleteFeedback} currentCustomerId={customerId} />
           
           <Reveal delay={300}>
-            <div className="pt-8">
+            <div className="pt-8 px-4">
               {(() => {
                 const userFeedback = feedback.find(f => f.id === customerId);
                 return (
@@ -338,13 +338,9 @@ const RestaurantAboutView: React.FC = () => {
                       }
                       setIsFeedbackModalOpen(true); 
                     }}
-                    className="w-full group relative overflow-hidden py-6 bg-slate-900 text-white font-black uppercase text-[12px] tracking-[0.2em] rounded-[2rem] transition-all hover:bg-slate-800 active:scale-95 shadow-xl shadow-slate-200"
+                    className="w-full py-4 bg-[#007AFF] text-white font-semibold text-[17px] rounded-2xl transition-all active:scale-[0.98] active:opacity-80 shadow-sm"
                   >
-                    <div className="relative z-10 flex items-center justify-center gap-3">
-                      <i className={`fa-solid ${userFeedback ? 'fa-pen-nib' : 'fa-plus'} text-[10px]`}></i>
-                      <span>{userFeedback ? 'Update your story' : 'Share your experience'}</span>
-                    </div>
-                    <div className="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-white/10 to-orange-500/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                    {userFeedback ? 'Update Review' : 'Write a Review'}
                   </button>
                 );
               })()}
