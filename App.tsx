@@ -39,6 +39,7 @@ import RestaurantAboutView from './views/RestaurantAboutView';
 import SignUpView from './views/SignUpView';
 import { UpgradeView } from './views/UpgradeView';
 import { InactiveView } from './views/InactiveView';
+import { TrialEndedView } from './views/TrialEndedView';
 import { defaultMenu } from './src/data/defaultMenu';
 
 export default function App() {
@@ -549,7 +550,7 @@ export default function App() {
       case 'compliance':
         return <LandingView initialOverlay={currentView === 'landing' ? null : currentView} onOverlayChange={(overlay) => navigateTo((overlay as ViewState) || 'landing')} onStart={() => navigateTo('demo')} onCreateMenu={() => navigateTo('admin')} onImportMenu={() => {}} onMenuClick={() => setIsSidebarOpen(true)} onAffiliateAuth={() => navigateTo('affiliate-auth')} onAdminAuth={() => navigateTo('admin')} />;
       case 'upgrade': return <UpgradeView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} title="Upgrade your plan" subtitle="Choose the plan that fits your business needs." />;
-      case 'trial-end': return <UpgradeView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} title="Your 24-hour trial has ended." subtitle="Your menu and settings are safely saved, but editing and QR ordering are currently disabled. Upgrade your account to continue using MyMenu." />;
+      case 'trial-end': return <TrialEndedView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
       case 'inactive': return <InactiveView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
       case 'demo': return <DemoHubView onBack={() => navigateTo('landing')} onSelectDemo={handleDemoSelect} onSignUp={() => navigateTo('sign-up')} />;
       case 'articles': return <ArticlesView onBack={() => navigateTo('landing')} />;
