@@ -339,7 +339,7 @@ const DishModal: React.FC<DishModalProps> = ({
               ) : (
                 <i className="fa-solid fa-cloud-arrow-up text-sm"></i>
               )}
-              <span>{uploadProgress !== null ? `Uploading Image (${uploadProgress}%)` : 'Apply Changes'}</span>
+              <span>{uploadProgress !== null ? (uploadProgress === 100 ? 'Processing...' : `Uploading ${uploadProgress}%`) : (loading ? 'Saving...' : 'Apply Changes')}</span>
             </button>
           </div>
         </div>

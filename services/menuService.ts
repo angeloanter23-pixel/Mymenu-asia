@@ -465,44 +465,23 @@ export async function uploadMenuItemImageWithProgress(
   const filePath = `${restaurantId}/dishes/${fileName}`;
   const bucketName = 'Menu-images';
 
-  return new Promise<string>((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    const url = `${supabaseUrl}/storage/v1/object/${bucketName}/${filePath}`;
+  onProgress(10); // Initial progress
 
-    xhr.upload.addEventListener('progress', (event) => {
-      if (event.lengthComputable) {
-        const percent = Math.round((event.loaded / event.total) * 100);
-        onProgress(percent);
-      }
+  const { error } = await supabase.storage
+    .from(bucketName)
+    .upload(filePath, file, {
+      upsert: true,
+      cacheControl: '3600'
     });
 
-    xhr.addEventListener('load', () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        const { data: { publicUrl } } = supabase.storage
-          .from(bucketName)
-          .getPublicUrl(filePath);
-        resolve(publicUrl);
-      } else {
-        try {
-          const res = JSON.parse(xhr.responseText);
-          reject(new Error(res.message || `Upload failed with status ${xhr.status}`));
-        } catch (e) {
-          reject(new Error(`Upload failed with status ${xhr.status}`));
-        }
-      }
-    });
+  if (error) throw error;
+  onProgress(100);
 
-    xhr.addEventListener('error', () => reject(new Error('Network error during upload')));
-    xhr.addEventListener('abort', () => reject(new Error('Upload aborted')));
+  const { data: { publicUrl } } = supabase.storage
+    .from(bucketName)
+    .getPublicUrl(filePath);
 
-    xhr.open('POST', url);
-    xhr.setRequestHeader('Authorization', `Bearer ${supabaseKey}`);
-    xhr.setRequestHeader('apikey', supabaseKey);
-    xhr.setRequestHeader('x-upsert', 'true');
-    
-    // For Supabase Storage standard upload, send the raw file body
-    xhr.send(file);
-  });
+  return publicUrl;
 }
 
 export async function checkBusinessNameExists(name: string) {
@@ -606,29 +585,47 @@ export async function verifySessionPin(qrId: string, pin: string) {
 }
 
 export async function saveItemOptions(itemId: string | number, optionGroups: any[]) {
+  // 1. Clear existing groups (cascade delete should handle options if configured, but we'll be explicit if needed)
+  // Assuming the DB has cascade delete on item_option_groups -> item_options
   await supabase.from('item_option_groups').delete().eq('item_id', itemId);
 
-  for (const group of optionGroups) {
-    const { data, error: gErr } = await supabase.from('item_option_groups').insert([{
-      item_id: itemId,
-      name: group.name,
-      required: group.required,
-      min_choices: group.min_choices,
-      max_choices: group.max_choices
-    }]).select();
+  if (!optionGroups || optionGroups.length === 0) return;
 
-    if (gErr) throw gErr;
-    const gData = data && data[0];
+  // 2. Insert all groups at once
+  const groupsToInsert = optionGroups.map(g => ({
+    item_id: itemId,
+    name: g.name,
+    required: g.required,
+    min_choices: g.min_choices,
+    max_choices: g.max_choices
+  }));
 
-    if (gData && group.options && group.options.length > 0) {
-      const optionsToInsert = group.options.map((opt: any) => ({
-        option_group_id: gData.id,
-        name: opt.name,
-        price: opt.price
-      }));
-      const { error: oErr } = await supabase.from('item_options').insert(optionsToInsert);
-      if (oErr) throw oErr;
+  const { data: insertedGroups, error: gErr } = await supabase
+    .from('item_option_groups')
+    .insert(groupsToInsert)
+    .select();
+
+  if (gErr) throw gErr;
+
+  // 3. Prepare all options for all groups
+  const allOptionsToInsert: any[] = [];
+  
+  insertedGroups.forEach((gData, index) => {
+    const originalGroup = optionGroups[index];
+    if (originalGroup.options && originalGroup.options.length > 0) {
+      originalGroup.options.forEach((opt: any) => {
+        allOptionsToInsert.push({
+          option_group_id: gData.id,
+          name: opt.name,
+          price: opt.price
+        });
+      });
     }
+  });
+
+  if (allOptionsToInsert.length > 0) {
+    const { error: oErr } = await supabase.from('item_options').insert(allOptionsToInsert);
+    if (oErr) throw oErr;
   }
 }
 
@@ -660,7 +657,7 @@ export async function createRestaurantForUser(userId: string, email: string, res
   const { data: restData, error: restErr } = await supabase.from('restaurants').insert([{ 
     name: restaurantName, 
     account_type: 'trial',
-    trial_end_at: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(), // 14 days trial
+    trial_end_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(), // 24 hours trial
     trial_used: true,
     slug: restaurantName.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, ''),
     theme: { primary_color: '#FF6B00', secondary_color: '#FFF3E0', font_family: 'Plus Jakarta Sans', template: 'classic', feedback_metrics: ["Cleanliness", "Food Quality", "Speed", "Service", "Value", "Experience"] } 

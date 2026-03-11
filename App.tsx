@@ -161,8 +161,9 @@ export default function App() {
     const urlParams = new URLSearchParams(window.location.search);
     
     // Handle Supabase Auth Redirect
-    if (path.startsWith('access_token') || urlParams.get('code')) {
+    if (path.startsWith('access_token') || urlParams.get('code') || window.location.hash.includes('access_token')) {
         setCurrentView('admin');
+        window.history.replaceState(null, '', '/admin');
         return;
     }
 
@@ -306,6 +307,11 @@ export default function App() {
       const token = urlParams.get('token') || (path.length === 6 ? path : null);
       
       const isRoot = (!path || path === '/') && !token;
+
+      // Force admin view if logged in at root
+      if (supabaseSession && isRoot) {
+        setCurrentView('admin');
+      }
 
       setIsBooting(false);
     };
