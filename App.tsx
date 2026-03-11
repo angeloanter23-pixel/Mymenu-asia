@@ -37,7 +37,7 @@ import AffiliateAuth from './views/AffiliateAuth';
 import AffiliateDashboard from './views/AffiliateDashboard';
 import RestaurantAboutView from './views/RestaurantAboutView';
 import SignUpView from './views/SignUpView';
-
+import { UpgradeView } from './views/UpgradeView';
 import { defaultMenu } from './src/data/defaultMenu';
 
 export default function App() {
@@ -338,6 +338,22 @@ export default function App() {
     const init = async () => {
       setIsBooting(true);
       const { data: { session: supabaseSession } } = await supabase.auth.getSession();
+      
+      // Check trial status for logged in merchant
+      if (supabaseSession?.user) {
+        try {
+          const restaurant = await MenuService.getRestaurantByOwnerId(supabaseSession.user.id);
+          if (restaurant && restaurant.account_type === 'trial' && restaurant.trial_end_at) {
+            const end = new Date(restaurant.trial_end_at).getTime();
+            if (Date.now() > end) {
+              setIsRestaurantInactive(true);
+            }
+          }
+        } catch (e) {
+          console.error("Admin trial check failed", e);
+        }
+      }
+
       const isPersistent = await checkSessionValid();
       await syncStateWithURL();
       
@@ -521,26 +537,13 @@ export default function App() {
       case 'menu': 
         if (isRestaurantInactive) {
           return (
-            <div className="min-h-screen bg-white flex flex-col items-center justify-center p-8 text-center font-jakarta">
-              <div className="w-20 h-20 bg-rose-50 text-rose-500 rounded-[2rem] flex items-center justify-center mb-6 text-3xl shadow-inner border border-rose-100">
-                <i className="fa-solid fa-clock-rotate-left"></i>
-              </div>
-              <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight mb-3">Menu Inactive</h2>
-              <p className="text-slate-500 font-medium leading-relaxed max-w-xs mb-10">
-                This restaurant’s digital menu is currently inactive.
-              </p>
-              
-              <button 
-                onClick={() => setShowInactiveUpgradeModal(true)}
-                className="px-10 py-5 bg-indigo-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-100 hover:bg-indigo-700 transition-all active:scale-95"
-              >
-                Upgrade Now
-              </button>
-
-              <div className="mt-12 pt-12 border-t border-slate-100 w-full max-w-[200px]">
-                <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.3em]">© MYMENU.ASIA</p>
-              </div>
-            </div>
+            <UpgradeView 
+              isExpired={true}
+              onLogout={async () => {
+                await supabase.auth.signOut();
+                window.location.href = '/';
+              }}
+            />
           );
         }
         if (appTheme.template === 'premium') return <PremiumMenuView categories={categories} filteredItems={menuItems.filter(i => activeCategory === 'all' || i.cat_name === activeCategory)} activeCategory={activeCategory} searchQuery={searchQuery} onSearchChange={setSearchQuery} onCategorySelect={setActiveCategory} onItemSelect={handleItemSelect} />;
@@ -562,7 +565,19 @@ export default function App() {
       case 'affiliate-dashboard': return <AffiliateDashboard onLogout={() => navigateTo('landing')} />;
       case 'sign-up': return <SignUpView onBack={() => navigateTo('affiliate-auth')} onComplete={() => navigateTo('admin')} />;
       case 'create-restaurant': return <AdminView menuItems={menuItems} setMenuItems={setMenuItems} categories={categories} setCategories={setCategories} feedbacks={feedbacks} setFeedbacks={setFeedbacks} salesHistory={[]} setSalesHistory={() => {}} adminCreds={{}} setAdminCreds={() => {}} onExit={() => navigateTo('landing')} onLogoUpdate={() => {}} onThemeUpdate={applyTheme} appTheme={appTheme} onOpenFAQ={() => navigateTo('admin-faq')} onBackToMenu={() => navigateTo('landing')} onNavigateToCreateMenu={() => { setActiveSession(null); navigateTo('admin'); }} onNavigateToCreateRestaurant={(userId, email) => navigateTo('create-restaurant')} onLoginSuccess={(restaurantId, restaurantName) => { syncDatabaseData(restaurantId); console.log("Logged in to:", restaurantName); }} isDemo={activeSession?.id?.startsWith('demo-')} />;
-      case 'admin': return <AdminView menuItems={menuItems} setMenuItems={setMenuItems} categories={categories} setCategories={setCategories} feedbacks={feedbacks} setFeedbacks={setFeedbacks} salesHistory={[]} setSalesHistory={() => {}} adminCreds={{}} setAdminCreds={() => {}} onExit={() => navigateTo('landing')} onLogoUpdate={() => {}} onThemeUpdate={applyTheme} appTheme={appTheme} onOpenFAQ={() => navigateTo('admin-faq')} onBackToMenu={() => navigateTo('landing')} onNavigateToCreateMenu={() => { setActiveSession(null); navigateTo('admin'); }} onNavigateToCreateRestaurant={(userId, email) => navigateTo('create-restaurant')} onLoginSuccess={(restaurantId, restaurantName) => { syncDatabaseData(restaurantId); console.log("Logged in to:", restaurantName); }} isDemo={activeSession?.id?.startsWith('demo-')} />;
+      case 'admin': 
+        if (isRestaurantInactive) {
+          return (
+            <UpgradeView 
+              isExpired={true}
+              onLogout={async () => {
+                await supabase.auth.signOut();
+                window.location.href = '/';
+              }}
+            />
+          );
+        }
+        return <AdminView menuItems={menuItems} setMenuItems={setMenuItems} categories={categories} setCategories={setCategories} feedbacks={feedbacks} setFeedbacks={setFeedbacks} salesHistory={[]} setSalesHistory={() => {}} adminCreds={{}} setAdminCreds={() => {}} onExit={() => navigateTo('landing')} onLogoUpdate={() => {}} onThemeUpdate={applyTheme} appTheme={appTheme} onOpenFAQ={() => navigateTo('admin-faq')} onBackToMenu={() => navigateTo('landing')} onNavigateToCreateMenu={() => { setActiveSession(null); navigateTo('admin'); }} onNavigateToCreateRestaurant={(userId, email) => navigateTo('create-restaurant')} onLoginSuccess={(restaurantId, restaurantName) => { syncDatabaseData(restaurantId); console.log("Logged in to:", restaurantName); }} isDemo={activeSession?.id?.startsWith('demo-')} />;
       default: return null;
     }
   };
