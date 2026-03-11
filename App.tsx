@@ -55,6 +55,7 @@ export default function App() {
   const [categories, setCategories] = useState<Category[]>(defaultMenu.categories as Category[]);
   const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
   const [isBooting, setIsBooting] = useState(true);
+  const [isRestaurantInactive, setIsRestaurantInactive] = useState(false);
   const [isDispatching, setIsDispatching] = useState(false);
   const [lastError, setLastError] = useState<{msg: string, log: string} | null>(null);
 
@@ -189,6 +190,16 @@ export default function App() {
         try {
             const details = await MenuService.getQRCodeByCode(token);
             if (details) {
+                // Check trial status
+                if (details.restaurant?.account_type === 'trial' && details.restaurant?.trial_end_at) {
+                    const end = new Date(details.restaurant.trial_end_at).getTime();
+                    if (Date.now() > end) {
+                        setIsRestaurantInactive(true);
+                        setCurrentView('menu');
+                        return;
+                    }
+                }
+
                 const existingSession = await MenuService.getActiveSessionByQR(details.id);
                 
                 const session = {
@@ -232,6 +243,16 @@ export default function App() {
         try {
              const restaurant = await MenuService.getRestaurantBySlug(path);
              if (restaurant) {
+                 // Check trial status
+                 if (restaurant.account_type === 'trial' && restaurant.trial_end_at) {
+                     const end = new Date(restaurant.trial_end_at).getTime();
+                     if (Date.now() > end) {
+                         setIsRestaurantInactive(true);
+                         setCurrentView('menu'); // We'll show the inactive message in the menu view or a separate one
+                         return;
+                     }
+                 }
+
                  if (hasSession && storedSession && storedSession.restaurant_id === restaurant.id && storedSession.label === 'Walk-in') {
                      setCurrentView('menu');
                      return;
@@ -264,6 +285,21 @@ export default function App() {
     }
 
     if (restaurantId) {
+        // Fetch restaurant to check trial status
+        try {
+            const { data: restData } = await supabase.from('restaurants').select('*').eq('id', restaurantId).single();
+            if (restData) {
+                if (restData.account_type === 'trial' && restData.trial_end_at) {
+                    const end = new Date(restData.trial_end_at).getTime();
+                    if (Date.now() > end) {
+                        setIsRestaurantInactive(true);
+                        setCurrentView('menu');
+                        return;
+                    }
+                }
+            }
+        } catch (e) {}
+
         if (hasSession && storedSession && storedSession.restaurant_id === restaurantId) {
             setCurrentView('menu');
             window.history.replaceState(null, '', '/menu');
@@ -480,6 +516,22 @@ export default function App() {
       case 'articles': return <ArticlesView onBack={() => navigateTo('landing')} />;
       case 'article': return <ArticleViewer id={selectedArticleId} onBack={() => navigateTo('articles')} />;
       case 'menu': 
+        if (isRestaurantInactive) {
+          return (
+            <div className="min-h-screen bg-white flex flex-col items-center justify-center p-8 text-center font-jakarta">
+              <div className="w-20 h-20 bg-rose-50 text-rose-500 rounded-[2rem] flex items-center justify-center mb-6 text-3xl shadow-inner border border-rose-100">
+                <i className="fa-solid fa-clock-rotate-left"></i>
+              </div>
+              <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight mb-3">Menu Inactive</h2>
+              <p className="text-slate-500 font-medium leading-relaxed max-w-xs">
+                This restaurant’s digital menu is currently inactive.
+              </p>
+              <div className="mt-12 pt-12 border-t border-slate-100 w-full max-w-[200px]">
+                <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.3em]">© MYMENU.ASIA</p>
+              </div>
+            </div>
+          );
+        }
         if (appTheme.template === 'premium') return <PremiumMenuView categories={categories} filteredItems={menuItems.filter(i => activeCategory === 'all' || i.cat_name === activeCategory)} activeCategory={activeCategory} searchQuery={searchQuery} onSearchChange={setSearchQuery} onCategorySelect={setActiveCategory} onItemSelect={handleItemSelect} />;
         if (appTheme.template === 'modern') return <ModernMenuView categories={categories} filteredItems={menuItems.filter(i => activeCategory === 'all' || i.cat_name === activeCategory)} activeCategory={activeCategory} searchQuery={searchQuery} onSearchChange={setSearchQuery} onCategorySelect={setActiveCategory} onItemSelect={handleItemSelect} />;
         return <MenuView popularItems={menuItems.filter(i => i.is_popular)} categories={categories} filteredItems={menuItems.filter(i => activeCategory === 'all' || i.cat_name === activeCategory)} activeCategory={activeCategory} searchQuery={searchQuery} onSearchChange={setSearchQuery} onCategorySelect={setActiveCategory} onItemSelect={handleItemSelect} />;

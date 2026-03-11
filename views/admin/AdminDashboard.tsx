@@ -380,9 +380,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {isSidebarOpen && <div onClick={() => setIsSidebarOpen(false)} className="lg:hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[90]" />}
       <aside className={`fixed lg:static inset-y-0 left-0 w-80 bg-[#0f172a] h-full flex flex-col z-[100] transition-transform duration-500 lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="p-8 pb-4 shrink-0">
-          <div className="flex items-center gap-3 mb-10">
-            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg"><i className="fa-solid fa-utensils text-sm"></i></div>
-            <h1 className="font-black text-2xl text-white tracking-tighter uppercase">FOODIE</h1>
+          <div className="flex items-center gap-3 mb-10 cursor-pointer" onClick={() => window.location.href = '/'}>
+            <div className="w-10 h-10 rounded-xl bg-white shadow-[inset_2px_2px_4px_rgba(0,0,0,0.1),inset_-2px_-2px_4px_rgba(255,255,255,0.9)] flex items-center justify-center p-1.5">
+              <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/logo/logo.png" alt="MyMenu.asia Logo" className="w-full h-full object-contain" />
+            </div>
+            <h1 className="font-bold text-[20px] text-white tracking-tight">mymenu.asia</h1>
           </div>
           
           <nav className="space-y-6 overflow-y-auto no-scrollbar max-h-[70vh]">

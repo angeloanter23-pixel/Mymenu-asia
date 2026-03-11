@@ -11,11 +11,11 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-jakarta selection:bg-indigo-100">
       {/* Header */}
       <header className="w-full h-24 px-6 md:px-12 flex items-center justify-between bg-white/80 backdrop-blur-xl border-b border-slate-200/50 sticky top-0 z-50">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
-            <i className="fa-solid fa-utensils text-sm"></i>
+        <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.location.href = '/'}>
+          <div className="w-10 h-10 rounded-xl bg-white shadow-[inset_2px_2px_4px_rgba(0,0,0,0.1),inset_-2px_-2px_4px_rgba(255,255,255,0.9)] flex items-center justify-center p-1.5">
+            <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/logo/logo.png" alt="MyMenu.asia Logo" className="w-full h-full object-contain" />
           </div>
-          <h1 className="font-black text-2xl text-slate-900 tracking-tighter uppercase">FOODIE</h1>
+          <h1 className="font-bold text-[20px] text-slate-900 tracking-tight">mymenu.asia</h1>
         </div>
         <div className="flex items-center gap-4">
           {!isExpired && onBack && (
@@ -91,6 +91,7 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
               </div>
 
               <div className="space-y-4">
+                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest text-center mb-2">Send proof of payment via messenger or Gmail</p>
                 <button 
                   onClick={() => window.open('https://m.me/940288252493266', '_blank')}
                   className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-900/40 hover:bg-indigo-500 transition-all active:scale-[0.98] flex items-center justify-center gap-3"
@@ -113,37 +114,44 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({ onLogout, onBack, isEx
               <div className="space-y-8">
                 <div>
                   <h3 className="text-[13px] font-black uppercase tracking-[0.3em] text-slate-400 mb-6">Payment Options</h3>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100 flex flex-col items-center gap-3 group hover:border-indigo-200 transition-all">
-                      <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
-                        <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/payments/gcash.png" alt="GCash" className="w-8 h-8 object-contain" referrerPolicy="no-referrer" />
+                  <div className="grid grid-cols-1 gap-4">
+                    <div className="p-8 bg-slate-50 rounded-3xl border border-slate-100 flex items-center gap-6 group hover:border-blue-200 transition-all">
+                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
+                        <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/payments/gcash.png" alt="GCash" className="w-10 h-10 object-contain" referrerPolicy="no-referrer" />
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">GCash</span>
+                      <div>
+                        <span className="text-[11px] font-black uppercase tracking-widest text-blue-600 block mb-1">GCash</span>
+                        <p className="text-xl font-bold text-slate-900">0929 375 9739</p>
+                        <p className="text-xs font-bold text-slate-400 uppercase tracking-tight">Angelo Anter</p>
+                      </div>
                     </div>
-                    <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100 flex flex-col items-center gap-3 group hover:border-indigo-200 transition-all">
-                      <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
-                        <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/payments/maya.png" alt="Maya" className="w-8 h-8 object-contain" referrerPolicy="no-referrer" />
+                    <div className="p-8 bg-slate-50 rounded-3xl border border-slate-100 flex items-center gap-6 group hover:border-emerald-200 transition-all">
+                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
+                        <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/payments/maya.png" alt="Maya" className="w-10 h-10 object-contain" referrerPolicy="no-referrer" />
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Maya</span>
+                      <div>
+                        <span className="text-[11px] font-black uppercase tracking-widest text-emerald-600 block mb-1">Maya</span>
+                        <p className="text-xl font-bold text-slate-900">0929 375 9739</p>
+                        <p className="text-xs font-bold text-slate-400 uppercase tracking-tight">Angelo Anter</p>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-6">
-                  <div className="p-6 bg-indigo-50/50 rounded-3xl border border-indigo-100/50 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-indigo-600 rounded-xl flex items-center justify-center text-white text-xs shadow-lg shadow-indigo-200">
-                        <i className="fa-solid fa-info"></i>
+                <div className="p-8 bg-slate-50 rounded-[2rem] border border-slate-100 space-y-6">
+                   <div className="space-y-2">
+                      <h3 className="text-[10px] font-black text-orange-500 uppercase tracking-[0.5em]">Direct Access</h3>
+                      <h2 className="text-2xl font-bold tracking-tight text-slate-900 uppercase">Need a question?</h2>
+                   </div>
+                   <p className="text-sm text-slate-500 font-medium leading-relaxed">Have questions about the platform or need a custom solution? Reach out to our specialist team.</p>
+                   
+                   <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-slate-400 border border-slate-100 shadow-sm"><i className="fa-solid fa-envelope"></i></div>
+                      <div>
+                         <p className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Email Support</p>
+                         <p className="text-sm font-bold text-slate-900">hello@mymenu.asia</p>
                       </div>
-                      <p className="text-[11px] font-bold text-indigo-900 uppercase tracking-tight">How to upgrade</p>
-                    </div>
-                    <p className="text-xs font-medium text-indigo-700 leading-relaxed">
-                      1. Choose your preferred payment method above. <br/>
-                      2. Send <span className="font-black">₱1,299</span> to our official accounts. <br/>
-                      3. Click one of the support buttons to send your proof of payment. <br/>
-                      4. Your account will be activated within <span className="font-black">15 minutes</span>.
-                    </p>
-                  </div>
+                   </div>
                 </div>
               </div>
 

@@ -228,7 +228,12 @@ const AdminView: React.FC<AdminViewProps> = ({
     <>
     <div className="fixed inset-0 bg-white z-[200] flex flex-col font-jakarta selection:bg-slate-100">
       <header className="flex items-center justify-between p-6">
-        <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/logo/logo.png" alt="MyMenu.asia Logo" className="w-10 h-10 rounded-lg object-cover" />
+        <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.location.href = '/'}>
+          <div className="w-10 h-10 rounded-xl bg-white shadow-[inset_2px_2px_4px_rgba(0,0,0,0.1),inset_-2px_-2px_4px_rgba(255,255,255,0.9)] flex items-center justify-center p-1.5">
+            <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/logo/logo.png" alt="MyMenu.asia Logo" className="w-full h-full object-contain" />
+          </div>
+          <span className="font-bold text-[18px] tracking-tight text-slate-900">mymenu.asia</span>
+        </div>
         {onBackToMenu && (
           <button 
             onClick={onBackToMenu}
