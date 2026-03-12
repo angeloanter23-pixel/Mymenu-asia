@@ -7,7 +7,9 @@ const LoginView: React.FC<{
   onLoginSuccess: () => void;
   onShowTerms: () => void;
   onShowPrivacy: () => void;
-}> = ({ onBack, onLoginSuccess, onShowTerms, onShowPrivacy }) => {
+  isDemo?: boolean;
+  onDemoLogin?: () => void;
+}> = ({ onBack, onLoginSuccess, onShowTerms, onShowPrivacy, isDemo, onDemoLogin }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -46,21 +48,29 @@ const LoginView: React.FC<{
         <div className="w-full max-w-md mx-auto space-y-10">
           <div className="space-y-4">
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
-              Merchant Login
+              {isDemo ? 'Demo Access' : 'Merchant Login'}
             </h2>
             <div className="w-12 h-1 bg-indigo-600"></div>
             <p className="text-slate-500 font-medium text-base">
-              Sign in to manage your restaurant.
+              {isDemo ? 'Explore the admin dashboard in view-only mode.' : 'Sign in to manage your restaurant.'}
             </p>
           </div>
 
           <div className="space-y-6">
-            {user ? (
+            {isDemo ? (
+              <button 
+                onClick={onDemoLogin}
+                className="w-full h-14 bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition-colors uppercase tracking-widest flex items-center justify-center gap-4 rounded-xl"
+              >
+                <span>Continue to demo</span>
+                <i className="fa-solid fa-arrow-right text-sm"></i>
+              </button>
+            ) : user ? (
               <div className="space-y-6">
                 <p className="text-slate-500 font-medium text-base">You were previously logged in as <span className="font-bold text-slate-900">{user.email}</span></p>
                 <button 
                   onClick={onLoginSuccess} 
-                  className="w-full h-14 bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition-colors uppercase tracking-widest flex items-center justify-center gap-4"
+                  className="w-full h-14 bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition-colors uppercase tracking-widest flex items-center justify-center gap-4 rounded-xl"
                 >
                   <span>Continue</span>
                   <i className="fa-solid fa-arrow-right text-sm"></i>
