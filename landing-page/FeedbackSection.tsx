@@ -67,7 +67,7 @@ export const FeedbackSection: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <div className="relative aspect-video md:aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl border border-slate-200/40 group">
-               <img key={FEEDBACKS[activeFeedback].img} src={FEEDBACKS[activeFeedback].img} className="w-full h-full object-cover transition-opacity duration-700 animate-fade-in" alt="" />
+               <img key={FEEDBACKS[activeFeedback].img} src={FEEDBACKS[activeFeedback].img} className="w-full h-full object-cover transition-opacity duration-700 animate-fade-in" alt="" loading="lazy" decoding="async" />
                <div className="absolute top-6 left-6 bg-black/80 backdrop-blur-lg px-4 py-2 rounded-xl text-[9px] font-bold text-white uppercase tracking-widest">{FEEDBACKS[activeFeedback].loc}</div>
           </div>
 

@@ -1,29 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { LandingNav } from '../landing-page/LandingNav';
 import { HeroSection } from '../landing-page/HeroSection';
-import { BlueprintStepper } from '../landing-page/BlueprintStepper';
-import { FeedbackSection } from '../landing-page/FeedbackSection';
-import { LibrarySection } from '../landing-page/LibrarySection';
-import { LandingFaq } from '../landing-page/LandingFaq';
-import { LandingFooter } from '../landing-page/LandingFooter';
 import { LandingMenu } from '../landing-page/LandingMenu';
 import { LandingOverlay } from '../landing-page/LandingOverlay';
 
+const BlueprintStepper = lazy(() => import('../landing-page/BlueprintStepper'));
+const FeedbackSection = lazy(() => import('../landing-page/FeedbackSection'));
+const LibrarySection = lazy(() => import('../landing-page/LibrarySection'));
+const LandingFaq = lazy(() => import('../landing-page/LandingFaq'));
+const LandingFooter = lazy(() => import('../landing-page/LandingFooter'));
+
 // Informational Content Components
-import { AboutSection } from '../landing-page/AboutSection';
-import { PricingSection } from '../landing-page/PricingSection';
-import { ContactSection } from '../landing-page/ContactSection';
-import { TermsSection } from '../landing-page/TermsSection';
-import { InvestmentSection } from '../landing-page/InvestmentSection';
-import { ShopSection } from '../landing-page/ShopSection';
-import { EnterpriseSection } from '../landing-page/EnterpriseSection';
-import { CareersSection } from '../landing-page/CareersSection';
-import { GuidesSection } from '../landing-page/GuidesSection';
-import { CaseStudiesSection } from '../landing-page/CaseStudiesSection';
-import { HelpCenterSection } from '../landing-page/HelpCenterSection';
-import { PrivacySection } from '../landing-page/PrivacySection';
-import { NodeRegistrySection } from '../landing-page/NodeRegistrySection';
-import { ComplianceSection } from '../landing-page/ComplianceSection';
+const AboutSection = lazy(() => import('../landing-page/AboutSection'));
+const PricingSection = lazy(() => import('../landing-page/PricingSection'));
+const ContactSection = lazy(() => import('../landing-page/ContactSection'));
+const TermsSection = lazy(() => import('../landing-page/TermsSection'));
+const InvestmentSection = lazy(() => import('../landing-page/InvestmentSection'));
+const ShopSection = lazy(() => import('../landing-page/ShopSection'));
+const EnterpriseSection = lazy(() => import('../landing-page/EnterpriseSection'));
+const CareersSection = lazy(() => import('../landing-page/CareersSection'));
+const GuidesSection = lazy(() => import('../landing-page/GuidesSection'));
+const CaseStudiesSection = lazy(() => import('../landing-page/CaseStudiesSection'));
+const HelpCenterSection = lazy(() => import('../landing-page/HelpCenterSection'));
+const PrivacySection = lazy(() => import('../landing-page/PrivacySection'));
+const NodeRegistrySection = lazy(() => import('../landing-page/NodeRegistrySection'));
+const ComplianceSection = lazy(() => import('../landing-page/ComplianceSection'));
 import { ViewState } from '../types';
 
 interface LandingViewProps {
@@ -79,29 +80,27 @@ const LandingView: React.FC<LandingViewProps> = ({ initialOverlay, onOverlayChan
 
       <HeroSection onStart={onStart} onCreateMenu={onCreateMenu} onAffiliateAuth={onAffiliateAuth} />
       
-      <BlueprintStepper />
-      
-      <FeedbackSection />
-
-      <LibrarySection />
-      
-      <LandingFaq onContactClick={() => handleOverlayChange('contact')} />
-      
-      <LandingFooter 
-        onStart={onStart} 
-        onCreateMenu={onCreateMenu} 
-        onInvestmentClick={() => handleOverlayChange('investment')}
-        onCareerClick={() => handleOverlayChange('careers')}
-        onShopClick={() => handleOverlayChange('shop')}
-        onEnterpriseClick={() => handleOverlayChange('enterprise')}
-        onGuidesClick={() => handleOverlayChange('guides')}
-        onCaseStudiesClick={() => handleOverlayChange('case-studies')}
-        onHelpCenterClick={() => handleOverlayChange('help-center')}
-        onPrivacyClick={() => handleOverlayChange('privacy')}
-        onTermsClick={() => handleOverlayChange('terms')}
-        onNodeRegistryClick={() => handleOverlayChange('node-registry')}
-        onComplianceClick={() => handleOverlayChange('compliance')}
-      />
+      <Suspense fallback={<div className="h-64">Loading...</div>}>
+        <BlueprintStepper />
+        <FeedbackSection />
+        <LibrarySection />
+        <LandingFaq onContactClick={() => handleOverlayChange('contact')} />
+        <LandingFooter 
+          onStart={onStart} 
+          onCreateMenu={onCreateMenu} 
+          onInvestmentClick={() => handleOverlayChange('investment')}
+          onCareerClick={() => handleOverlayChange('careers')}
+          onShopClick={() => handleOverlayChange('shop')}
+          onEnterpriseClick={() => handleOverlayChange('enterprise')}
+          onGuidesClick={() => handleOverlayChange('guides')}
+          onCaseStudiesClick={() => handleOverlayChange('case-studies')}
+          onHelpCenterClick={() => handleOverlayChange('help-center')}
+          onPrivacyClick={() => handleOverlayChange('privacy')}
+          onTermsClick={() => handleOverlayChange('terms')}
+          onNodeRegistryClick={() => handleOverlayChange('node-registry')}
+          onComplianceClick={() => handleOverlayChange('compliance')}
+        />
+      </Suspense>
 
       {/* Detail Overlays */}
       <LandingOverlay 

@@ -432,7 +432,8 @@ export async function uploadRestaurantLogo(restaurantId: string, file: File) {
     .from('Menu-images')
     .getPublicUrl(filePath);
 
-  return publicUrl;
+  // Append transformation parameters for optimized delivery
+  return `${publicUrl}?width=300&height=300&resize=cover&format=webp`;
 }
 
 export async function uploadMenuItemImage(restaurantId: string, file: File) {
@@ -481,7 +482,8 @@ export async function uploadMenuItemImageWithProgress(
     .from(bucketName)
     .getPublicUrl(filePath);
 
-  return publicUrl;
+  // Append transformation parameters for optimized delivery
+  return `${publicUrl}?width=800&height=800&resize=cover&format=webp`;
 }
 
 export async function checkBusinessNameExists(name: string) {

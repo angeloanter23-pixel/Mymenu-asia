@@ -116,6 +116,7 @@ const AdminMenu: React.FC<AdminMenuProps> = ({ items, setItems, cats, setCats, m
           maxSizeMB: 0.3,
           maxWidthOrHeight: 1920,
           useWebWorker: true,
+          fileType: 'image/webp',
         };
         const compressedFile = await imageCompression(formData.imageFile, options);
         finalImageUrl = await MenuService.uploadMenuItemImageWithProgress(
