@@ -176,9 +176,11 @@ export default function App() {
     const urlParams = new URLSearchParams(window.location.search);
     
     // Handle Supabase Auth Redirect
-    if (path.startsWith('access_token') || urlParams.get('code') || window.location.hash.includes('access_token')) {
-        setCurrentView('admin');
-        window.history.replaceState(null, '', '/admin');
+    if (path.startsWith('auth-callback') || path.startsWith('access_token') || urlParams.get('code') || window.location.hash.includes('access_token')) {
+        // We will let onAuthStateChange handle the actual redirect to /admin or /create-restaurant
+        // But we need to make sure we don't show the landing page in the meantime.
+        // We can just set it to a loading state or leave it as is, and let onAuthStateChange do the replaceState.
+        // To prevent the hash from being lost before Supabase parses it, we DO NOT call replaceState here.
         return;
     }
 
@@ -411,8 +413,37 @@ export default function App() {
     };
     init();
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      // Removed auto-redirect to admin so LoginView can handle the "Welcome back" modal
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session) {
+        const path = window.location.pathname.replace(/^\//, '');
+        // If we just logged in via OAuth, we might be on /auth-callback, /login, or / with a hash
+        // If event is INITIAL_SESSION, only redirect if we are on auth-callback or have a hash
+        if (
+          (event === 'SIGNED_IN' && (path.startsWith('auth-callback') || path === 'login' || path === '' || window.location.hash.includes('access_token'))) ||
+          (event === 'INITIAL_SESSION' && (path.startsWith('auth-callback') || window.location.hash.includes('access_token')))
+        ) {
+          try {
+            const restaurant = await MenuService.getRestaurantByOwnerId(session.user.id);
+            if (restaurant) {
+              setCurrentView('admin');
+              window.history.replaceState(null, '', '/admin');
+            } else {
+              setCurrentView('create-restaurant');
+              window.history.replaceState(null, '', '/create-restaurant');
+            }
+          } catch (e) {
+            console.error("Failed to check restaurant after login", e);
+            setCurrentView('admin');
+            window.history.replaceState(null, '', '/admin');
+          }
+        }
+      } else if (event === 'INITIAL_SESSION' && !session) {
+        const path = window.location.pathname.replace(/^\//, '');
+        if (path.startsWith('auth-callback') || window.location.hash.includes('access_token')) {
+            setCurrentView('landing');
+            window.history.replaceState(null, '', '/');
+        }
+      }
     });
 
     window.addEventListener('popstate', syncStateWithURL);

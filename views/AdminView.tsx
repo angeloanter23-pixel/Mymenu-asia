@@ -102,7 +102,6 @@ const AdminView: React.FC<AdminViewProps> = ({
           email={userEmail || ''}
           onComplete={() => {
             setHasRestaurant(true);
-            setHasConfirmedAccount(true);
             window.history.pushState(null, '', '/admin');
           }} 
         />

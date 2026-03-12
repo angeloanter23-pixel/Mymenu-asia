@@ -22,11 +22,11 @@ const LoginView: React.FC<{
 
   const handleGoogleLogin = async () => {
     let redirectUrl = typeof window !== 'undefined' && window.location.origin && window.location.origin !== 'null' 
-      ? `${window.location.origin}/login` 
-      : 'https://ais-dev-vq36wkzk5myyzjspsrxtyg-10111269819.asia-east1.run.app/login';
+      ? `${window.location.origin}/auth-callback` 
+      : 'https://ais-dev-vq36wkzk5myyzjspsrxtyg-10111269819.asia-east1.run.app/auth-callback';
 
     if (window.location.hostname.includes('mymenu.asia')) {
-        redirectUrl = 'https://www.mymenu.asia/login';
+        redirectUrl = 'https://www.mymenu.asia/auth-callback';
     }
 
     await supabase.auth.signInWithOAuth({
