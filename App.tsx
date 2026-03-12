@@ -550,7 +550,7 @@ export default function App() {
       case 'privacy':
       case 'node-registry':
       case 'compliance':
-        return <LandingView initialOverlay={currentView === 'landing' ? null : currentView} onOverlayChange={(overlay) => navigateTo((overlay as ViewState) || 'landing')} onStart={() => navigateTo('demo')} onCreateMenu={() => navigateTo('login')} onImportMenu={() => {}} onMenuClick={() => setIsSidebarOpen(true)} onAffiliateAuth={() => navigateTo('affiliate-auth')} onAdminAuth={() => navigateTo('admin')} />;
+        return <LandingView initialOverlay={currentView === 'landing' ? null : currentView} onOverlayChange={(overlay) => navigateTo((overlay as ViewState) || 'landing')} onStart={() => navigateTo('demo')} onCreateMenu={() => navigateTo('login')} onImportMenu={() => {}} onMenuClick={() => setIsSidebarOpen(true)} onAffiliateAuth={() => navigateTo('affiliate-auth')} onAdminAuth={() => navigateTo('admin')} navigateTo={navigateTo} />;
       case 'login': return <LoginView onBack={() => navigateTo('landing')} onLoginSuccess={() => navigateTo('admin')} />;
       case 'upgrade': return <UpgradeView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} title="Upgrade your plan" subtitle="Choose the plan that fits your business needs." />;
       case 'trial-end': return <TrialEndedView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;

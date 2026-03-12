@@ -27,21 +27,12 @@ const LoginView: React.FC<{ onBack: () => void; onLoginSuccess: () => void }> = 
 
   return (
     <div className="fixed inset-0 bg-white z-[200] flex flex-col font-jakarta selection:bg-slate-100">
-      <header className="flex items-center justify-between p-6">
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.location.href = '/'}>
-          <div className="w-10 h-10 rounded-xl bg-white shadow-[inset_2px_2px_4px_rgba(0,0,0,0.1),inset_-2px_-2px_4px_rgba(255,255,255,0.9)] flex items-center justify-center p-1.5">
-            <img src="https://tjfqlutqsxhdraoraoyb.supabase.co/storage/v1/object/public/Menu-images/platform/logo/logo.png" alt="MyMenu.asia Logo" className="w-full h-full object-contain" />
-          </div>
-          <span className="font-bold text-[18px] tracking-tight text-slate-900">mymenu.asia</span>
-        </div>
+      <header className="flex justify-end p-6">
         <button 
           onClick={onBack}
-          className="flex items-center gap-3 text-slate-400 hover:text-slate-900 transition-colors group"
+          className="text-slate-400 hover:text-slate-900 transition-all"
         >
-          <span className="text-sm font-bold uppercase tracking-widest">Close</span>
-          <div className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-50 group-hover:bg-slate-100 transition-colors">
-            <i className="fa-solid fa-xmark text-sm"></i>
-          </div>
+          <i className="fa-solid fa-xmark text-2xl"></i>
         </button>
       </header>
 

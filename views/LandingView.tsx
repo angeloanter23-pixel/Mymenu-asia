@@ -34,9 +34,10 @@ interface LandingViewProps {
   onMenuClick: () => void;
   onAffiliateAuth: () => void;
   onAdminAuth: () => void;
+  navigateTo: (view: ViewState) => void;
 }
 
-const LandingView: React.FC<LandingViewProps> = ({ initialOverlay, onOverlayChange, onStart, onCreateMenu, onAffiliateAuth, onAdminAuth }) => {
+const LandingView: React.FC<LandingViewProps> = ({ initialOverlay, onOverlayChange, onStart, onCreateMenu, onAffiliateAuth, onAdminAuth, navigateTo }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeOverlay, setActiveOverlay] = useState<string | null>(initialOverlay || null);
@@ -66,8 +67,12 @@ const LandingView: React.FC<LandingViewProps> = ({ initialOverlay, onOverlayChan
         isOpen={isMenuOpen} 
         onClose={() => setIsMenuOpen(false)} 
         onSelect={(id) => {
-          if (id === 'merchant-access') onAdminAuth();
-          else handleOverlayChange(id);
+          if (id === 'login') {
+            onOverlayChange(null);
+            navigateTo('login');
+          } else {
+            handleOverlayChange(id);
+          }
         }}
       />
 
