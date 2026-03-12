@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { supabase } from '../lib/supabase';
 import LoginView from './LoginView';
 
@@ -91,8 +92,8 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({
                   </h2>
                   <div className="h-1.5 w-20 bg-indigo-600 rounded-full mt-4" />
                 </div>
-                <div className="space-y-4">
-                  <p className="text-slate-500 font-medium text-lg leading-relaxed max-w-2xl">
+                <div className="space-y-2">
+                  <p className="text-slate-400 font-medium text-sm leading-snug max-w-2xl">
                     {subtitle}
                   </p>
                 </div>
@@ -178,7 +179,7 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({
                 {selectedPlan === 'pro' ? (
                   <button 
                     onClick={() => setShowPaymentModal(true)}
-                    className="w-full md:w-auto px-16 py-6 bg-indigo-600 text-white rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-indigo-700 transition-all active:scale-95 shadow-xl shadow-indigo-200"
+                    className="w-full md:w-auto px-16 py-6 bg-slate-900 text-white rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-black transition-all active:scale-95 shadow-xl shadow-slate-200"
                   >
                     Get Lifetime Access
                   </button>
@@ -212,76 +213,106 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({
         </section>
       </main>
 
-      {/* Payment & Proof Modal */}
-      {showPaymentModal && (
+      {/* Payment Modal */}
+      {showPaymentModal && !showProofModal && createPortal(
         <div className="fixed inset-0 z-[3000] flex items-end justify-center font-jakarta">
-          <div onClick={() => { setShowPaymentModal(false); setShowProofModal(false); }} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" />
-          <div className="w-full max-w-xl bg-white rounded-t-[3rem] p-10 animate-slide-up relative shadow-2xl border-t border-slate-100">
+          <div onClick={() => setShowPaymentModal(false)} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" />
+          <div className="w-full max-w-xl bg-white rounded-t-[3rem] p-10 animate-slide-up relative shadow-2xl border-t border-slate-100 max-h-[90vh] overflow-y-auto no-scrollbar">
             <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8" />
             
             <div className="space-y-8">
               <div className="text-center space-y-2">
-                <h3 className="text-2xl font-black uppercase tracking-tight">Upgrade to Pro</h3>
-                <p className="text-slate-500 text-sm font-medium">Select your preferred payment method</p>
+                <h3 className="text-2xl font-black uppercase tracking-tight">Payment Method</h3>
+                <p className="text-slate-500 text-sm font-medium">Select your preferred payment channel</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col gap-4">
                 <button 
-                  onClick={() => { setSelectedPayment('gcash'); setShowProofModal(true); }}
-                  className="p-8 bg-slate-50 rounded-3xl border border-slate-100 flex flex-col items-center gap-4 group hover:border-blue-200 transition-all"
+                  onClick={() => handlePaymentSelect('gcash')}
+                  className="w-full p-6 rounded-3xl border border-slate-100 bg-slate-50 flex items-center gap-6 group hover:border-blue-200 hover:bg-blue-50 transition-all text-left"
                 >
-                  <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-blue-100 group-hover:scale-110 transition-transform">
-                    G
+                  <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-blue-100 group-hover:scale-105 transition-transform shrink-0">G</div>
+                  <div className="flex-1">
+                    <p className="text-[11px] font-black uppercase tracking-widest text-blue-600 mb-1">GCash</p>
+                    <p className="text-lg font-black text-slate-900 tracking-tight leading-none">Angelo Anter</p>
+                    <p className="text-sm font-bold text-slate-500 mt-1">0929 375 9739</p>
                   </div>
-                  <span className="text-[11px] font-black uppercase tracking-widest text-blue-600">GCash</span>
                 </button>
                 <button 
-                  onClick={() => { setSelectedPayment('maya'); setShowProofModal(true); }}
-                  className="p-8 bg-slate-50 rounded-3xl border border-slate-100 flex flex-col items-center gap-4 group hover:border-emerald-200 transition-all"
+                  onClick={() => handlePaymentSelect('maya')}
+                  className="w-full p-6 rounded-3xl border border-slate-100 bg-slate-50 flex items-center gap-6 group hover:border-emerald-200 hover:bg-emerald-50 transition-all text-left"
                 >
-                  <div className="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-emerald-100 group-hover:scale-110 transition-transform">
-                    M
+                  <div className="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-emerald-100 group-hover:scale-105 transition-transform shrink-0">M</div>
+                  <div className="flex-1">
+                    <p className="text-[11px] font-black uppercase tracking-widest text-emerald-600 mb-1">Maya</p>
+                    <p className="text-lg font-black text-slate-900 tracking-tight leading-none">Angelo Anter</p>
+                    <p className="text-sm font-bold text-slate-500 mt-1">0929 375 9739</p>
                   </div>
-                  <span className="text-[11px] font-black uppercase tracking-widest text-emerald-600">Maya</span>
                 </button>
               </div>
-
-              {showProofModal && (
-                <div className="p-6 bg-indigo-50 rounded-3xl border border-indigo-100 animate-fade-in space-y-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Account Details</p>
-                    <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${selectedPayment === 'gcash' ? 'bg-blue-100 text-blue-600' : 'bg-emerald-100 text-emerald-600'}`}>
-                      {selectedPayment}
-                    </span>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-xl font-black text-slate-900 tracking-tight">0929 375 9739</p>
-                    <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest">Angelo Anter</p>
-                  </div>
-                  <div className="pt-4 border-t border-indigo-100">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-relaxed">
-                      Send proof of payment via messenger or Gmail
-                    </p>
-                    <div className="grid grid-cols-2 gap-3 mt-4">
-                      <button 
-                        onClick={() => window.open('https://m.me/940288252493266', '_blank')}
-                        className="py-3 bg-indigo-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-indigo-100"
-                      >
-                        Messenger
-                      </button>
-                      <button 
-                        onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Pro%20Upgrade%20Payment'}
-                        className="py-3 bg-white text-indigo-600 border border-indigo-100 rounded-xl font-black text-[10px] uppercase tracking-widest"
-                      >
-                        Gmail
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Proof of Payment Modal */}
+      {showProofModal && createPortal(
+        <div className="fixed inset-0 z-[3000] flex items-end justify-center font-jakarta">
+          <div onClick={() => setShowProofModal(false)} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" />
+          <div className="w-full max-w-xl bg-white rounded-t-[3rem] p-10 animate-slide-up relative shadow-2xl border-t border-slate-100 max-h-[90vh] overflow-y-auto no-scrollbar">
+            <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8" />
+            
+            <div className="space-y-8">
+              <div className="text-center space-y-2">
+                <h3 className="text-2xl font-black uppercase tracking-tight">Send Proof</h3>
+                <p className="text-slate-500 text-sm font-medium">Please send your receipt to activate your account</p>
+              </div>
+
+              <div className="p-6 bg-indigo-50 rounded-3xl border border-indigo-100 space-y-4">
+                <div className="flex items-center justify-between">
+                  <p className="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Account Details</p>
+                  <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${selectedPayment === 'gcash' ? 'bg-blue-100 text-blue-600' : 'bg-emerald-100 text-emerald-600'}`}>
+                    {selectedPayment}
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xl font-black text-slate-900 tracking-tight">0929 375 9739</p>
+                  <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest">Angelo Anter</p>
+                </div>
+                <div className="pt-4 border-t border-indigo-100">
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-relaxed">
+                    Send proof of payment via messenger or Gmail
+                  </p>
+                  <div className="grid grid-cols-1 gap-3 mt-4">
+                    <button 
+                      onClick={() => window.open('https://m.me/940288252493266', '_blank')}
+                      className="w-full py-4 bg-indigo-600 text-white rounded-2xl font-black text-[11px] uppercase tracking-widest shadow-lg shadow-indigo-100 flex items-center justify-center gap-3 hover:bg-indigo-700 transition-all"
+                    >
+                      <i className="fa-brands fa-facebook-messenger text-lg"></i>
+                      Messenger
+                    </button>
+                    <button 
+                      onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Pro%20Upgrade%20Receipt'}
+                      className="w-full py-4 bg-white text-indigo-600 border border-indigo-100 rounded-2xl font-black text-[11px] uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-indigo-50 transition-all"
+                    >
+                      <i className="fa-solid fa-envelope text-lg"></i>
+                      Gmail
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <button 
+                onClick={() => { setShowProofModal(false); setShowPaymentModal(true); }}
+                className="w-full py-2 text-slate-400 font-bold text-[10px] uppercase tracking-widest hover:text-slate-600 transition-colors"
+              >
+                Back to Payment Methods
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
       )}
 
       {showLoginModal && (

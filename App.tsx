@@ -605,7 +605,7 @@ export default function App() {
     }
   };
 
-  const ADMIN_VIEWS = ['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard', 'create-restaurant'];
+  const ADMIN_VIEWS = ['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard', 'create-restaurant', 'upgrade', 'trial-end', 'inactive', 'login'];
 
   if (isBooting) return <div className="flex flex-col items-center justify-center min-h-screen bg-white"><div className="w-16 h-16 border-4 border-slate-50 border-t-indigo-600 rounded-full animate-spin"></div></div>;
 
