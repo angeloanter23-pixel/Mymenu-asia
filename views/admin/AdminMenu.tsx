@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { MenuItem, Category, ItemOptionGroup } from '../../types';
 import * as MenuService from '../../services/menuService';
 import { DemoOrderModal } from '../../components/DemoOrderModal';
+import imageCompression from 'browser-image-compression';
 
 // Modular Components
 import SingleFoodList from './menu/SingleFoodList';
@@ -111,9 +112,15 @@ const AdminMenu: React.FC<AdminMenuProps> = ({ items, setItems, cats, setCats, m
       
       if (formData.imageFile) {
         setUploadProgress(0);
+        const options = {
+          maxSizeMB: 0.3,
+          maxWidthOrHeight: 1920,
+          useWebWorker: true,
+        };
+        const compressedFile = await imageCompression(formData.imageFile, options);
         finalImageUrl = await MenuService.uploadMenuItemImageWithProgress(
           restaurantId, 
-          formData.imageFile,
+          compressedFile,
           (percent) => setUploadProgress(percent)
         );
         setUploadProgress(null);
