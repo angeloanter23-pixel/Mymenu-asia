@@ -680,7 +680,9 @@ export default function App() {
           <Navbar logo={appTheme.logo_url || null} onMenuClick={() => setIsSidebarOpen(true)} onCartClick={() => navigateTo('cart')} onLogoClick={() => navigateTo('menu')} onImport={() => {}} currentView={currentView} cartCount={cart.length} />
         )}
         <main className={`animate-fade-in flex-1 ${!['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', ...ADMIN_VIEWS].includes(currentView) ? 'pb-24' : ''}`}>
-          {renderView()}
+          <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="w-8 h-8 border-4 border-slate-200 border-t-indigo-600 rounded-full animate-spin"></div></div>}>
+            {renderView()}
+          </Suspense>
         </main>
         {!['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', ...ADMIN_VIEWS].includes(currentView) && (
           <BottomNav currentView={currentView} onNavigate={navigateTo} onSupportClick={() => setIsSupportHubOpen(true)} isSupportOpen={isSupportHubOpen} cartCount={cart.length} />

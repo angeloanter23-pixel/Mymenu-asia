@@ -27,7 +27,9 @@ export const LandingOverlay: React.FC<LandingOverlayProps> = ({ isOpen, onClose,
 
         <div className="flex-1 overflow-y-auto no-scrollbar scroll-smooth">
           <div className="pt-12">
-            {children}
+            <React.Suspense fallback={<div className="h-64 flex items-center justify-center">Loading...</div>}>
+              {children}
+            </React.Suspense>
           </div>
           <div className="h-20" />
         </div>

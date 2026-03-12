@@ -7,7 +7,7 @@ interface DishModalProps {
   setFormData: (data: any) => void;
   cats: Category[];
   loading: boolean;
-  uploadProgress: number | null;
+  uploadProgress: { percent: number, uploadedKB: number, totalKB: number } | null;
   onClose: () => void;
   onSave: () => void;
 }
@@ -213,11 +213,11 @@ const DishModal: React.FC<DishModalProps> = ({
                           <div className="w-32 h-1.5 bg-white/20 rounded-full overflow-hidden mb-2">
                             <div 
                               className="h-full bg-indigo-500 transition-all duration-300 ease-out"
-                              style={{ width: `${uploadProgress}%` }}
+                              style={{ width: `${uploadProgress.percent}%` }}
                             />
                           </div>
                           <span className="text-[10px] font-black text-white uppercase tracking-widest drop-shadow-md">
-                            {uploadProgress === 100 ? 'Processing...' : `Uploading ${uploadProgress}%`}
+                            {uploadProgress.percent === 100 ? 'Processing...' : `Uploading ${uploadProgress.percent}% (${uploadProgress.uploadedKB} KB / ${uploadProgress.totalKB} KB)`}
                           </span>
                         </div>
                       )}
@@ -339,7 +339,7 @@ const DishModal: React.FC<DishModalProps> = ({
               ) : (
                 <i className="fa-solid fa-cloud-arrow-up text-sm"></i>
               )}
-              <span>{uploadProgress !== null ? (uploadProgress === 100 ? 'Processing...' : `Uploading ${uploadProgress}%`) : (loading ? 'Saving...' : 'Apply Changes')}</span>
+              <span>{uploadProgress !== null ? (uploadProgress.percent === 100 ? 'Processing...' : `Uploading ${uploadProgress.percent}% (${uploadProgress.uploadedKB} KB / ${uploadProgress.totalKB} KB)`) : (loading ? 'Saving...' : 'Apply Changes')}</span>
             </button>
           </div>
         </div>

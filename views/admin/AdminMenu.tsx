@@ -28,7 +28,7 @@ const AdminMenu: React.FC<AdminMenuProps> = ({ items, setItems, cats, setCats, m
   const [showRestrictModal, setShowRestrictModal] = useState(false);
   const [restrictModalContent, setRestrictModalContent] = useState({ title: '', message: '' });
   const [loading, setLoading] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [uploadProgress, setUploadProgress] = useState<{ percent: number, uploadedKB: number, totalKB: number } | null>(null);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
   const [showFaq, setShowFaq] = useState(false);
   const [dbFetchError, setDbFetchError] = useState<any>(null);
@@ -111,7 +111,7 @@ const AdminMenu: React.FC<AdminMenuProps> = ({ items, setItems, cats, setCats, m
       let finalImageUrl = formData.image || 'https://picsum.photos/seed/dish/400/400';
       
       if (formData.imageFile) {
-        setUploadProgress(0);
+        setUploadProgress({ percent: 0, uploadedKB: 0, totalKB: 0 });
         const options = {
           maxSizeMB: 0.3,
           maxWidthOrHeight: 1920,
@@ -119,10 +119,10 @@ const AdminMenu: React.FC<AdminMenuProps> = ({ items, setItems, cats, setCats, m
           fileType: 'image/webp',
         };
         const compressedFile = await imageCompression(formData.imageFile, options);
-        finalImageUrl = await MenuService.uploadMenuItemImageWithProgress(
+        finalImageUrl = await MenuService.uploadMenuItemImageWithRealProgress(
           restaurantId, 
           compressedFile,
-          (percent) => setUploadProgress(percent)
+          (percent, uploadedKB, totalKB) => setUploadProgress({ percent, uploadedKB, totalKB })
         );
         setUploadProgress(null);
       }

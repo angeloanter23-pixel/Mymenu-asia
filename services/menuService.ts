@@ -456,34 +456,46 @@ export async function uploadMenuItemImage(restaurantId: string, file: File) {
   return publicUrl;
 }
 
-export async function uploadMenuItemImageWithProgress(
+export async function uploadMenuItemImageWithRealProgress(
   restaurantId: string, 
   file: File, 
-  onProgress: (percent: number) => void
-) {
+  onProgress: (percent: number, uploadedKB: number, totalKB: number) => void
+): Promise<string> {
   const fileExt = file.name.split('.').pop();
   const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`;
   const filePath = `${restaurantId}/dishes/${fileName}`;
   const bucketName = 'Menu-images';
+  const totalKB = Math.round(file.size / 1024);
 
-  onProgress(10); // Initial progress
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${supabaseUrl}/storage/v1/object/${bucketName}/${filePath}`);
+    xhr.setRequestHeader('Authorization', `Bearer ${supabaseKey}`);
+    xhr.setRequestHeader('apikey', supabaseKey);
+    xhr.setRequestHeader('Content-Type', file.type);
 
-  const { error } = await supabase.storage
-    .from(bucketName)
-    .upload(filePath, file, {
-      upsert: true,
-      cacheControl: '3600'
-    });
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) {
+        const percent = Math.round((event.loaded / event.total) * 100);
+        const uploadedKB = Math.round(event.loaded / 1024);
+        onProgress(percent, uploadedKB, totalKB);
+      }
+    };
 
-  if (error) throw error;
-  onProgress(100);
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        const { data: { publicUrl } } = supabase.storage
+          .from(bucketName)
+          .getPublicUrl(filePath);
+        resolve(`${publicUrl}?width=800&height=800&resize=cover&format=webp`);
+      } else {
+        reject(new Error(`Upload failed with status ${xhr.status}`));
+      }
+    };
 
-  const { data: { publicUrl } } = supabase.storage
-    .from(bucketName)
-    .getPublicUrl(filePath);
-
-  // Append transformation parameters for optimized delivery
-  return `${publicUrl}?width=800&height=800&resize=cover&format=webp`;
+    xhr.onerror = () => reject(new Error('Upload failed'));
+    xhr.send(file);
+  });
 }
 
 export async function checkBusinessNameExists(name: string) {
