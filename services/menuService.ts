@@ -432,8 +432,7 @@ export async function uploadRestaurantLogo(restaurantId: string, file: File) {
     .from('Menu-images')
     .getPublicUrl(filePath);
 
-  // Append transformation parameters for optimized delivery
-  return `${publicUrl}?width=300&height=300&resize=cover&format=webp`;
+  return publicUrl;
 }
 
 export async function uploadMenuItemImage(restaurantId: string, file: File) {
@@ -456,46 +455,33 @@ export async function uploadMenuItemImage(restaurantId: string, file: File) {
   return publicUrl;
 }
 
-export async function uploadMenuItemImageWithRealProgress(
+export async function uploadMenuItemImageWithProgress(
   restaurantId: string, 
   file: File, 
-  onProgress: (percent: number, uploadedKB: number, totalKB: number) => void
-): Promise<string> {
+  onProgress: (percent: number) => void
+) {
   const fileExt = file.name.split('.').pop();
   const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`;
   const filePath = `${restaurantId}/dishes/${fileName}`;
   const bucketName = 'Menu-images';
-  const totalKB = Math.round(file.size / 1024);
 
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', `${supabaseUrl}/storage/v1/object/${bucketName}/${filePath}`);
-    xhr.setRequestHeader('Authorization', `Bearer ${supabaseKey}`);
-    xhr.setRequestHeader('apikey', supabaseKey);
-    xhr.setRequestHeader('Content-Type', file.type);
+  onProgress(10); // Initial progress
 
-    xhr.upload.onprogress = (event) => {
-      if (event.lengthComputable) {
-        const percent = Math.round((event.loaded / event.total) * 100);
-        const uploadedKB = Math.round(event.loaded / 1024);
-        onProgress(percent, uploadedKB, totalKB);
-      }
-    };
+  const { error } = await supabase.storage
+    .from(bucketName)
+    .upload(filePath, file, {
+      upsert: true,
+      cacheControl: '3600'
+    });
 
-    xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        const { data: { publicUrl } } = supabase.storage
-          .from(bucketName)
-          .getPublicUrl(filePath);
-        resolve(`${publicUrl}?width=800&height=800&resize=cover&format=webp`);
-      } else {
-        reject(new Error(`Upload failed with status ${xhr.status}`));
-      }
-    };
+  if (error) throw error;
+  onProgress(100);
 
-    xhr.onerror = () => reject(new Error('Upload failed'));
-    xhr.send(file);
-  });
+  const { data: { publicUrl } } = supabase.storage
+    .from(bucketName)
+    .getPublicUrl(filePath);
+
+  return publicUrl;
 }
 
 export async function checkBusinessNameExists(name: string) {

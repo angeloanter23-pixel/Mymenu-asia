@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { MenuItem, Category, ItemOptionGroup } from '../../types';
 import * as MenuService from '../../services/menuService';
 import { DemoOrderModal } from '../../components/DemoOrderModal';
-import imageCompression from 'browser-image-compression';
 
 // Modular Components
 import SingleFoodList from './menu/SingleFoodList';
@@ -28,7 +27,7 @@ const AdminMenu: React.FC<AdminMenuProps> = ({ items, setItems, cats, setCats, m
   const [showRestrictModal, setShowRestrictModal] = useState(false);
   const [restrictModalContent, setRestrictModalContent] = useState({ title: '', message: '' });
   const [loading, setLoading] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState<{ percent: number, uploadedKB: number, totalKB: number } | null>(null);
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
   const [showFaq, setShowFaq] = useState(false);
   const [dbFetchError, setDbFetchError] = useState<any>(null);
@@ -111,18 +110,11 @@ const AdminMenu: React.FC<AdminMenuProps> = ({ items, setItems, cats, setCats, m
       let finalImageUrl = formData.image || 'https://picsum.photos/seed/dish/400/400';
       
       if (formData.imageFile) {
-        setUploadProgress({ percent: 0, uploadedKB: 0, totalKB: 0 });
-        const options = {
-          maxSizeMB: 0.3,
-          maxWidthOrHeight: 1920,
-          useWebWorker: true,
-          fileType: 'image/webp',
-        };
-        const compressedFile = await imageCompression(formData.imageFile, options);
-        finalImageUrl = await MenuService.uploadMenuItemImageWithRealProgress(
+        setUploadProgress(0);
+        finalImageUrl = await MenuService.uploadMenuItemImageWithProgress(
           restaurantId, 
-          compressedFile,
-          (percent, uploadedKB, totalKB) => setUploadProgress({ percent, uploadedKB, totalKB })
+          formData.imageFile,
+          (percent) => setUploadProgress(percent)
         );
         setUploadProgress(null);
       }

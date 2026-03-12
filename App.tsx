@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, Suspense } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { MenuItem, CartItem, Category, ViewState, Feedback } from './types';
 import * as MenuService from './services/menuService';
 import { supabase } from './lib/supabase';
@@ -15,32 +15,32 @@ import VariationDrawer from './components/VariationDrawer';
 import FeedbackForm from './components/FeedbackForm';
 import WelcomeModal from './components/WelcomeModal';
 
-const LoginView = React.lazy(() => import('./views/LoginView'));
-const MenuView = React.lazy(() => import('./views/MenuView'));
-const PremiumMenuView = React.lazy(() => import('./views/PremiumMenuView'));
-const ModernMenuView = React.lazy(() => import('./views/ModernMenuView'));
-const CartView = React.lazy(() => import('./views/CartView'));
-const OrdersView = React.lazy(() => import('./views/orders/OrdersView'));
-const QRVerifyView = React.lazy(() => import('./views/QRVerifyView'));
-const AdminView = React.lazy(() => import('./views/AdminView'));
-const LandingView = React.lazy(() => import('./views/LandingView'));
-const FeedbackDataView = React.lazy(() => import('./views/FeedbackDataView'));
-const SuperAdminView = React.lazy(() => import('./views/SuperAdminView'));
-const TestSupabaseView = React.lazy(() => import('./views/TestSupabaseView'));
-const DebugAccountView = React.lazy(() => import('./views/DebugAccountView'));
-const AcceptInviteView = React.lazy(() => import('./views/AcceptInviteView'));
-const AIAssistantView = React.lazy(() => import('./views/AIAssistantView'));
-const DemoHubView = React.lazy(() => import('./views/DemoHubView'));
-const MenuFAQ = React.lazy(() => import('./views/admin/menu/MenuFAQ'));
-const ArticlesView = React.lazy(() => import('./views/ArticlesView'));
-const ArticleViewer = React.lazy(() => import('./views/ArticleViewer'));
-const AffiliateAuth = React.lazy(() => import('./views/AffiliateAuth'));
-const AffiliateDashboard = React.lazy(() => import('./views/AffiliateDashboard'));
-const RestaurantAboutView = React.lazy(() => import('./views/RestaurantAboutView'));
-const SignUpView = React.lazy(() => import('./views/SignUpView'));
-const UpgradeView = React.lazy(() => import('./views/UpgradeView'));
-const InactiveView = React.lazy(() => import('./views/InactiveView'));
-const TrialEndedView = React.lazy(() => import('./views/TrialEndedView'));
+import LoginView from './views/LoginView';
+import MenuView from './views/MenuView';
+import PremiumMenuView from './views/PremiumMenuView';
+import ModernMenuView from './views/ModernMenuView';
+import CartView from './views/CartView';
+import OrdersView from './views/orders/OrdersView';
+import QRVerifyView from './views/QRVerifyView';
+import AdminView from './views/AdminView';
+import LandingView from './views/LandingView';
+import FeedbackDataView from './views/FeedbackDataView';
+import SuperAdminView from './views/SuperAdminView';
+import TestSupabaseView from './views/TestSupabaseView';
+import { DebugAccountView } from './views/DebugAccountView';
+import AcceptInviteView from './views/AcceptInviteView';
+import AIAssistantView from './views/AIAssistantView';
+import DemoHubView from './views/DemoHubView';
+import MenuFAQ from './views/admin/menu/MenuFAQ';
+import ArticlesView from './views/ArticlesView';
+import ArticleViewer from './views/ArticleViewer';
+import AffiliateAuth from './views/AffiliateAuth';
+import AffiliateDashboard from './views/AffiliateDashboard';
+import RestaurantAboutView from './views/RestaurantAboutView';
+import SignUpView from './views/SignUpView';
+import { UpgradeView } from './views/UpgradeView';
+import { InactiveView } from './views/InactiveView';
+import { TrialEndedView } from './views/TrialEndedView';
 import { defaultMenu } from './src/data/defaultMenu';
 
 export default function App() {
@@ -680,9 +680,7 @@ export default function App() {
           <Navbar logo={appTheme.logo_url || null} onMenuClick={() => setIsSidebarOpen(true)} onCartClick={() => navigateTo('cart')} onLogoClick={() => navigateTo('menu')} onImport={() => {}} currentView={currentView} cartCount={cart.length} />
         )}
         <main className={`animate-fade-in flex-1 ${!['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', ...ADMIN_VIEWS].includes(currentView) ? 'pb-24' : ''}`}>
-          <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="w-8 h-8 border-4 border-slate-200 border-t-indigo-600 rounded-full animate-spin"></div></div>}>
-            {renderView()}
-          </Suspense>
+          {renderView()}
         </main>
         {!['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', ...ADMIN_VIEWS].includes(currentView) && (
           <BottomNav currentView={currentView} onNavigate={navigateTo} onSupportClick={() => setIsSupportHubOpen(true)} isSupportOpen={isSupportHubOpen} cartCount={cart.length} />
