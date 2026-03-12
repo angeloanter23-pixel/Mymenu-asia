@@ -610,14 +610,16 @@ export default function App() {
     }
   };
 
+  const ADMIN_VIEWS = ['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard', 'create-restaurant'];
+
   if (isBooting) return <div className="flex flex-col items-center justify-center min-h-screen bg-white"><div className="w-16 h-16 border-4 border-slate-50 border-t-indigo-600 rounded-full animate-spin"></div></div>;
 
   return (
-    <div className={`min-h-screen relative overflow-x-hidden ${['landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance'].includes(currentView) ? '' : ['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) ? 'w-full bg-[#F2F2F7]' : 'md:max-w-none md:mx-0 md:shadow-none max-w-xl mx-auto shadow-2xl bg-white'}`}>
+    <div className={`min-h-screen relative overflow-x-hidden ${['landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance'].includes(currentView) ? '' : ADMIN_VIEWS.includes(currentView) ? 'w-full bg-[#F2F2F7]' : 'md:max-w-none md:mx-0 md:shadow-none max-w-xl mx-auto shadow-2xl bg-white'}`}>
       <style>{`.menu-theme-container { --brand-primary: ${appTheme.primary_color}; --brand-secondary: ${appTheme.secondary_color}; font-family: '${appTheme.font_family}', sans-serif !important; }`}</style>
-      {!inactiveReason && currentView !== 'admin' && <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} onNavigate={navigateTo} currentView={currentView} isDemo={activeSession?.id?.startsWith('demo-')} />}
-      <div className={!['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) ? `menu-theme-container min-h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden` : 'min-h-screen flex flex-col'}>
-        {!inactiveReason && !['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) && (
+      {!inactiveReason && !ADMIN_VIEWS.includes(currentView) && <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} onNavigate={navigateTo} currentView={currentView} isDemo={activeSession?.id?.startsWith('demo-')} />}
+      <div className={!ADMIN_VIEWS.includes(currentView) ? `menu-theme-container min-h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden` : 'min-h-screen flex flex-col'}>
+        {!inactiveReason && !ADMIN_VIEWS.includes(currentView) && (
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
             
             {/* Top Middle - Right - Blue - Hidden on mobile */}
@@ -642,13 +644,13 @@ export default function App() {
         )}
         <VariationDrawer item={activeVariantSource} variants={menuItems.filter(i => i.parent_id === activeVariantSource?.id)} isOpen={!!activeVariantSource} onClose={() => setActiveVariantSource(null)} onSelect={(v) => { setActiveVariantSource(null); setSelectedItem(v); }} />
         <SupportHub isOpen={isSupportHubOpen} onClose={() => setIsSupportHubOpen(false)} menuItems={menuItems} restaurantId={activeSession?.restaurant_id || ''} tableNumber={activeSession?.label || 'Walk-in'} sessionId={activeSession?.id} qrToken={activeSession?.qr_token} onScanQR={() => { setIsSupportHubOpen(false); navigateTo('qr-verify'); }} onCreateMenu={() => { setIsSupportHubOpen(false); setActiveSession(null); navigateTo('admin'); }} />
-        {!inactiveReason && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'demo', 'articles', 'article', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) && (
+        {!inactiveReason && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', ...ADMIN_VIEWS].includes(currentView) && (
           <Navbar logo={appTheme.logo_url || null} onMenuClick={() => setIsSidebarOpen(true)} onCartClick={() => navigateTo('cart')} onLogoClick={() => navigateTo('menu')} onImport={() => {}} currentView={currentView} cartCount={cart.length} />
         )}
-        <main className={`animate-fade-in flex-1 ${!inactiveReason && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'demo', 'articles', 'article', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) ? 'pb-24' : ''}`}>
+        <main className={`animate-fade-in flex-1 ${!inactiveReason && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', ...ADMIN_VIEWS].includes(currentView) ? 'pb-24' : ''}`}>
           {renderView()}
         </main>
-        {!inactiveReason && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'demo', 'articles', 'article', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) && (
+        {!inactiveReason && !['admin', 'landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance', 'qr-verify', ...ADMIN_VIEWS].includes(currentView) && (
           <BottomNav currentView={currentView} onNavigate={navigateTo} onSupportClick={() => setIsSupportHubOpen(true)} isSupportOpen={isSupportHubOpen} cartCount={cart.length} />
         )}
       </div>
