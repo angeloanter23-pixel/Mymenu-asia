@@ -9,8 +9,8 @@ interface InactiveViewProps {
 
 export const InactiveView: React.FC<InactiveViewProps> = ({ 
   onLogout,
-  title = "Digital menu currently unavailable",
-  subtitle = "This digital menu is currently inactive. Please contact the restaurant management for further assistance."
+  title = "Digital Menu Inactive",
+  subtitle = "This restaurant’s digital menu is not currently available.\nIt may have been temporarily disabled or is not active at this time."
 }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
@@ -27,23 +27,8 @@ export const InactiveView: React.FC<InactiveViewProps> = ({
       </div>
       <div className="space-y-2 mb-8">
         <h2 className="text-2xl font-black text-slate-900 tracking-tight">{title}</h2>
-        <p className="text-slate-500 font-medium leading-relaxed max-w-sm">{subtitle}</p>
+        <p className="text-slate-500 font-medium leading-relaxed max-w-sm whitespace-pre-line">{subtitle}</p>
       </div>
-      {isAuthenticated && onLogout ? (
-        <button 
-          onClick={onLogout}
-          className="px-8 py-4 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-800 transition-all active:scale-95"
-        >
-          Sign Out
-        </button>
-      ) : (
-        <button 
-          onClick={() => window.location.href = '/'}
-          className="px-8 py-4 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-800 transition-all active:scale-95 shadow-lg shadow-slate-200"
-        >
-          Go to Home
-        </button>
-      )}
     </div>
   );
 };

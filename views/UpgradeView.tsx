@@ -93,7 +93,7 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({
 
       <main className="flex-1 flex flex-col items-center">
         {/* Hero Section */}
-        <section className="w-full py-20 px-6 bg-white">
+        <section className="w-full py-12 px-6 bg-white">
           <div className="max-w-4xl mx-auto">
             <div className="text-left space-y-6 animate-fade-in">
               <div className="space-y-4">
@@ -114,9 +114,9 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({
         </section>
 
         {/* Pricing Section */}
-        <section id="pricing" className="w-full py-32 px-6 bg-slate-50">
+        <section id="pricing" className="w-full py-16 px-6 bg-slate-50">
           <div className="max-w-4xl mx-auto">
-            <header className="mb-20 text-left">
+            <header className="mb-10 text-left">
               <div className="space-y-4">
                 <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">Investment</h3>
                 <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 leading-none">Flexible for every kitchen.</h2>
@@ -208,8 +208,8 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({
         </section>
 
         {/* Support Hub / FAQ */}
-        <section className="w-full py-24 px-6 bg-white">
-          <div className="max-w-4xl mx-auto space-y-16">
+        <section className="w-full py-12 px-6 bg-white">
+          <div className="max-w-4xl mx-auto space-y-8">
             <div className="p-10 bg-slate-50 rounded-[2.5rem] border border-slate-100 text-center space-y-6">
               <h5 className="text-xl font-bold text-slate-900">Still have questions?</h5>
               <p className="text-slate-500 text-sm">Our specialists are here to help you get started.</p>
