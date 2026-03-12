@@ -253,7 +253,6 @@ const AdminSettings: React.FC<AdminSettingsProps> = ({ onLogout, adminCreds, set
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/50">
             <SettingRow icon="fa-store" color="bg-slate-900" label="Store name" onClick={() => handleUpdate(() => setActiveModal('store_name'))} />
             <SettingRow icon="fa-envelope" color="bg-sky-500" label="Owner contact" onClick={() => handleUpdate(() => setActiveModal('owner_contact'))} />
-            <SettingRow icon="fa-key" color="bg-slate-400" label="Change password" onClick={() => handleUpdate(() => setActiveModal('change_password'))} />
             <SettingRow icon="fa-trash-can" color="bg-rose-100 text-rose-500" label="Delete account" last isDestructive onClick={() => handleUpdate(handleDeleteAccount)} />
           </div>
         </section>
@@ -404,7 +403,11 @@ const AdminSettings: React.FC<AdminSettingsProps> = ({ onLogout, adminCreds, set
                     <input 
                         type="text" 
                         value={storeName} 
-                        onChange={(e) => { setStoreName(e.target.value); setStoreNameError(null); }}
+                        onChange={(e) => { 
+                            const val = e.target.value.replace(/[^a-zA-Z0-9\s]/g, '');
+                            setStoreName(val); 
+                            setStoreNameError(null); 
+                        }}
                         className={`w-full bg-slate-50 border p-4 rounded-xl font-bold text-sm text-slate-900 outline-none transition-all shadow-inner ${storeNameError ? 'border-rose-200 ring-4 ring-rose-50' : 'border-slate-200 focus:bg-white'}`}
                         placeholder="Enter store name"
                         disabled={merchantData?.last_name_update && (new Date().getTime() - new Date(merchantData.last_name_update).getTime()) < 30 * 24 * 60 * 60 * 1000}
@@ -441,56 +444,6 @@ const AdminSettings: React.FC<AdminSettingsProps> = ({ onLogout, adminCreds, set
                     className="w-full py-4 bg-slate-900 text-white rounded-xl font-bold text-sm shadow-lg active:scale-95 transition-all disabled:opacity-50 disabled:scale-100"
                 >
                     {loading ? <i className="fa-solid fa-spinner animate-spin"></i> : 'Update Store Name'}
-                </button>
-            </div>
-        </SettingsModal>
-      )}
-
-      {activeModal === 'change_password' && (
-        <SettingsModal title="Change password" onClose={() => { setActiveModal(null); setPassForm({ current: '', new: '', confirm: '' }); setPassError(null); }}>
-            <div className="space-y-4">
-                <div className="space-y-2">
-                    <div className="flex justify-between items-center">
-                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Current Password</label>
-                        <button className="text-[10px] font-bold text-indigo-600 hover:underline">Forgot password?</button>
-                    </div>
-                    <input 
-                        type="password" 
-                        value={passForm.current} 
-                        onChange={(e) => setPassForm({ ...passForm, current: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 p-4 rounded-xl font-bold text-sm text-slate-900 outline-none focus:bg-white transition-all shadow-inner"
-                        placeholder="••••••••"
-                    />
-                </div>
-                <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">New Password</label>
-                    <input 
-                        type="password" 
-                        value={passForm.new} 
-                        onChange={(e) => setPassForm({ ...passForm, new: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 p-4 rounded-xl font-bold text-sm text-slate-900 outline-none focus:bg-white transition-all shadow-inner"
-                        placeholder="••••••••"
-                    />
-                </div>
-                <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Confirm Password</label>
-                    <input 
-                        type="password" 
-                        value={passForm.confirm} 
-                        onChange={(e) => setPassForm({ ...passForm, confirm: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 p-4 rounded-xl font-bold text-sm text-slate-900 outline-none focus:bg-white transition-all shadow-inner"
-                        placeholder="••••••••"
-                    />
-                </div>
-
-                {passError && <p className="text-rose-500 text-[9px] font-bold tracking-tight ml-1 text-center">{passError}</p>}
-
-                <button 
-                    onClick={handlePasswordChange}
-                    disabled={loading || !passForm.current || !passForm.new || !passForm.confirm}
-                    className="w-full py-4 bg-slate-900 text-white rounded-xl font-bold text-sm shadow-lg active:scale-95 transition-all disabled:opacity-50 disabled:scale-100"
-                >
-                    {loading ? <i className="fa-solid fa-spinner animate-spin"></i> : 'Update Password'}
                 </button>
             </div>
         </SettingsModal>

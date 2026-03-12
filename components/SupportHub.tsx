@@ -234,7 +234,9 @@ const SupportHub: React.FC<SupportHubProps> = ({ isOpen, onClose, menuItems, res
                   <h3 className="text-xl font-bold tracking-tight uppercase leading-none text-slate-900">
                     {mode === 'staff' ? 'Staff Help' : mode === 'ai' ? 'AI Waiter' : 'Service'}
                   </h3>
-                  <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1.5 leading-none">Table {tableNumber}</p>
+                  {tableNumber !== 'Walk-in' && (
+                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1.5 leading-none">Table {tableNumber}</p>
+                  )}
                 </div>
             </div>
             <button onClick={onClose} className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:text-slate-900 transition-all active:scale-90 border border-slate-100"><i className="fa-solid fa-xmark"></i></button>

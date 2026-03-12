@@ -395,7 +395,7 @@ const SuperAdminView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         required
                         type="text" 
                         value={newAccountForm.restaurantName}
-                        onChange={e => setNewAccountForm({...newAccountForm, restaurantName: e.target.value})}
+                        onChange={e => setNewAccountForm({...newAccountForm, restaurantName: e.target.value.replace(/[^a-zA-Z0-9\s]/g, '')})}
                         className="w-full bg-slate-50 border border-slate-200/60 p-4 rounded-2xl font-bold text-sm text-slate-900 outline-none focus:bg-white transition-all shadow-inner"
                         placeholder="e.g. The Golden Spoon"
                     />

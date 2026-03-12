@@ -40,10 +40,12 @@ const WelcomeModal: React.FC<WelcomeModalProps> = ({ isOpen, onClose, restaurant
               <p className="text-slate-500 font-medium">
                 You're ordering from <span className="text-slate-900 font-bold">{restaurantName}</span>
               </p>
-              <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-full border border-slate-100">
-                <i className="fa-solid fa-location-dot text-[#FF6B00] text-xs"></i>
-                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">{tableName === 'Walk-in' ? 'Walk-in' : tableName}</span>
-              </div>
+              {tableName !== 'Walk-in' && (
+                <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-full border border-slate-100">
+                  <i className="fa-solid fa-location-dot text-[#FF6B00] text-xs"></i>
+                  <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">{tableName}</span>
+                </div>
+              )}
             </div>
 
             <div className="space-y-6">

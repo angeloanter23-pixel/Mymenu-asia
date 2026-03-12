@@ -54,7 +54,7 @@ const SignUpView: React.FC<{ onBack: () => void; onComplete: () => void }> = ({ 
         <form onSubmit={handleSignUp} className="space-y-6">
           <div className="space-y-1.5">
             <label className="text-[10px] font-bold text-slate-300 uppercase tracking-widest ml-1">Restaurant Name</label>
-            <input required type="text" value={restaurantName} onChange={e => setRestaurantName(e.target.value)} className="w-full px-5 py-4 bg-white border border-slate-200 rounded-2xl text-[15px] font-bold text-slate-900 outline-none focus:ring-4 ring-slate-900/5 transition-all shadow-sm" placeholder="My Restaurant" />
+            <input required type="text" value={restaurantName} onChange={e => setRestaurantName(e.target.value.replace(/[^a-zA-Z0-9\s]/g, ''))} className="w-full px-5 py-4 bg-white border border-slate-200 rounded-2xl text-[15px] font-bold text-slate-900 outline-none focus:ring-4 ring-slate-900/5 transition-all shadow-sm" placeholder="My Restaurant" />
           </div>
           <div className="space-y-1.5">
             <label className="text-[10px] font-bold text-slate-300 uppercase tracking-widest ml-1">Email</label>
