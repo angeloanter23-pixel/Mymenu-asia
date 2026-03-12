@@ -379,7 +379,7 @@ export default function App() {
       const urlParams = new URLSearchParams(window.location.search);
       const token = urlParams.get('token') || (path.length === 6 ? path : null);
       const isRoot = (!path || path === '/') && !token;
-      const isAdminRoute = path.startsWith('admin') || path.startsWith('super-admin') || isRoot;
+      const isAdminRoute = path.startsWith('admin') || path.startsWith('super-admin');
 
       // Check trial status for logged in merchant
       if (supabaseSession?.user && isAdminRoute) {
@@ -402,10 +402,10 @@ export default function App() {
       const isPersistent = await checkSessionValid();
       await syncStateWithURL();
       
-      // Force admin view if logged in at root
-      if (supabaseSession && isRoot) {
-        setCurrentView('admin');
-      }
+      // Remove forced admin view if logged in at root
+      // if (supabaseSession && isRoot) {
+      //   setCurrentView('admin');
+      // }
 
       setIsBooting(false);
     };
@@ -414,7 +414,7 @@ export default function App() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_IN' && session) {
         const path = window.location.pathname.replace(/^\//, '');
-        if (!path || path === 'login' || path === 'landing') {
+        if (path === 'login') {
           setCurrentView('admin');
           window.history.replaceState(null, '', '/admin');
         }
