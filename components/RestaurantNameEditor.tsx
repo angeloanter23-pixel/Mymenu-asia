@@ -14,6 +14,9 @@ export const RestaurantNameEditor: React.FC<RestaurantNameEditorProps> = ({ user
 
   useEffect(() => {
     window.history.pushState(null, '', '/create-restaurant');
+    if (window.location.hash) {
+      window.location.hash = '';
+    }
   }, []);
 
   const handleCreate = async () => {
@@ -54,16 +57,17 @@ export const RestaurantNameEditor: React.FC<RestaurantNameEditorProps> = ({ user
           </div>
 
           <div className="space-y-6">
-            <input 
-              type="text"
+            <textarea
               value={restaurantName} 
               onChange={(e) => {
-                setRestaurantName(e.target.value);
+                const value = e.target.value.replace(/[^a-zA-Z0-9 ]/g, '');
+                setRestaurantName(value);
                 setError('');
               }}
               placeholder="e.g. The Golden Spoon"
-              className="w-full p-4 bg-transparent border-b-2 border-slate-200 focus:border-slate-900 focus:ring-0 text-2xl font-black transition-all placeholder:text-slate-300 rounded-none px-0 outline-none"
+              className="w-full p-4 bg-transparent border-b-2 border-slate-200 focus:border-slate-900 focus:ring-0 text-2xl font-black transition-all placeholder:text-slate-300 rounded-none px-0 outline-none resize-none"
               autoFocus
+              rows={1}
             />
             
             {error && (
