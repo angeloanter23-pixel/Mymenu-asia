@@ -49,9 +49,10 @@ export default function App() {
     if (path.includes('/trial-ended')) return 'trial-end';
     if (path.includes('/inactive')) return 'inactive';
     if (path.includes('/upgrade')) return 'upgrade';
+    if (path.includes('/admin')) return 'admin';
     
     const simplePath = path.replace('/', '');
-    if (['upgrade', 'trial-end', 'inactive'].includes(simplePath)) {
+    if (['upgrade', 'trial-end', 'inactive', 'admin'].includes(simplePath)) {
         return simplePath as ViewState;
     }
     return 'landing';
@@ -561,8 +562,7 @@ export default function App() {
       case 'menu': 
         if (inactiveReason) {
           return (
-            <UpgradeView 
-              isExpired={true}
+            <InactiveView 
               title={inactiveReason === 'trial_ended' ? "Your 24-hour trial has ended." : "Digital menu inactive."}
               subtitle={inactiveReason === 'trial_ended' ? "Your menu and settings are safely saved, but editing and QR ordering are currently disabled. Upgrade your account to continue using MyMenu." : "The digital menu for this restaurant is currently inactive."}
               onLogout={async () => {
