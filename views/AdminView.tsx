@@ -121,7 +121,7 @@ const AdminView: React.FC<AdminViewProps> = ({
     );
   }
 
-  if (isAuthenticated && !hasConfirmedAccount && !isDemo) {
+  if (isAuthenticated && !hasConfirmedAccount && !isDemo && hasRestaurant !== false) {
     return (
       <div className="fixed inset-0 bg-white z-[200] flex flex-col font-jakarta selection:bg-slate-100">
         <header className="flex items-center justify-end p-6">

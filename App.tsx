@@ -46,7 +46,7 @@ import { defaultMenu } from './src/data/defaultMenu';
 export default function App() {
   const [currentView, setCurrentView] = useState<ViewState>(() => {
     const path = window.location.pathname;
-    if (path.includes('/trial-ended')) return 'trial-end';
+    if (path.includes('/trial-ended') || path.includes('/trial-end')) return 'trial-end';
     if (path.includes('/inactive')) return 'inactive';
     if (path.includes('/upgrade')) return 'upgrade';
     if (path.includes('/admin')) return 'admin';
@@ -213,6 +213,7 @@ export default function App() {
                     const end = new Date(details.restaurant.trial_end_at).getTime();
                     if (Date.now() > end) {
                         setCurrentView('inactive');
+                        window.history.replaceState(null, '', `/${token}/inactive`);
                         return;
                     }
                 }
@@ -249,11 +250,21 @@ export default function App() {
     }
 
     const landingOverlays = ['pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance'];
-    const knownRoutes = ['landing', 'menu', 'cart', 'qr-verify', 'orders', 'feedback-data', 'feedback', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'affiliate-auth', 'affiliate-dashboard', 'admin', 'demo', 'articles', 'article', 'sign-up', 'create-restaurant', ...landingOverlays];
+    const knownRoutes = ['landing', 'menu', 'cart', 'qr-verify', 'orders', 'feedback-data', 'feedback', 'super-admin', 'test-supabase', 'accept-invite', 'ai-assistant', 'admin-faq', 'affiliate-auth', 'affiliate-dashboard', 'admin', 'demo', 'articles', 'article', 'sign-up', 'create-restaurant', 'trial-end', 'inactive', 'upgrade', ...landingOverlays];
     
     if (path && knownRoutes.includes(path)) {
          setCurrentView(path as ViewState);
          return;
+    }
+
+    if (path.includes('trial-end') || path.includes('trial-ended')) {
+        setCurrentView('trial-end');
+        return;
+    }
+
+    if (path.includes('inactive')) {
+        setCurrentView('inactive');
+        return;
     }
 
     if (path && !knownRoutes.includes(path) && path.length > 0 && !token && !restaurantId) {
@@ -270,6 +281,7 @@ export default function App() {
                      const end = new Date(restaurant.trial_end_at).getTime();
                      if (Date.now() > end) {
                          setCurrentView('inactive');
+                         window.history.replaceState(null, '', `/${path}/inactive`);
                          return;
                      }
                  }
@@ -314,6 +326,7 @@ export default function App() {
                     const end = new Date(restData.trial_end_at).getTime();
                     if (Date.now() > end) {
                         setCurrentView('inactive');
+                        window.history.replaceState(null, '', `/${restaurantId}/inactive`);
                         return;
                     }
                 }
@@ -363,7 +376,8 @@ export default function App() {
           if (restaurant && restaurant.account_type === 'trial' && restaurant.trial_end_at) {
             const end = new Date(restaurant.trial_end_at).getTime();
             if (Date.now() > end) {
-              setCurrentView('inactive');
+              setCurrentView('trial-end');
+              window.history.replaceState(null, '', `/admin/${restaurant.id}/trial-end`);
             }
           }
         } catch (e) {
