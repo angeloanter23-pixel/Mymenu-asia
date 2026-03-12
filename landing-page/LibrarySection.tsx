@@ -128,8 +128,6 @@ export const LibrarySection: React.FC = () => {
                       src={item.img} 
                       className="absolute inset-0 w-full h-full object-cover grayscale-[0.3] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110" 
                       alt={item.title}
-                      loading="lazy"
-                      decoding="async"
                     />
                     <div className={`absolute inset-0 bg-gradient-to-t ${item.color} to-transparent opacity-60 group-hover:opacity-80 transition-opacity`}></div>
                     

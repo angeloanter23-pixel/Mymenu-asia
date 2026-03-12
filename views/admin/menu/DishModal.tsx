@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import imageCompression from 'browser-image-compression';
 import { MenuItem, Category, ItemOptionGroup } from '../../../types';
 
 interface DishModalProps {
@@ -40,44 +39,20 @@ const DishModal: React.FC<DishModalProps> = ({
     return () => clearTimeout(timer);
   }, []);
 
-  const handleImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImage = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      try {
-        const options = {
-          maxSizeMB: 0.3,
-          maxWidthOrHeight: 1920,
-          useWebWorker: true,
-          fileType: 'image/webp',
-        };
-        const compressedFile = await imageCompression(file, options);
-        
-        const reader = new FileReader();
-        reader.onload = (loadEvent) => { 
-          if (loadEvent.target?.result) {
-            setFormData({ 
-              ...formData, 
-              image: loadEvent.target!.result as string,
-              imageFile: compressedFile 
-            }); 
-          }
-        };
-        reader.readAsDataURL(compressedFile);
-      } catch (error) {
-        console.error('Error compressing image:', error);
-        // Fallback to original file if compression fails
-        const reader = new FileReader();
-        reader.onload = (loadEvent) => { 
-          if (loadEvent.target?.result) {
-            setFormData({ 
-              ...formData, 
-              image: loadEvent.target!.result as string,
-              imageFile: file 
-            }); 
-          }
-        };
-        reader.readAsDataURL(file);
-      }
+      const reader = new FileReader();
+      reader.onload = (loadEvent) => { 
+        if (loadEvent.target?.result) {
+          setFormData({ 
+            ...formData, 
+            image: loadEvent.target!.result as string,
+            imageFile: file 
+          }); 
+        }
+      };
+      reader.readAsDataURL(file);
     }
   };
 
