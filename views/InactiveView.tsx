@@ -39,7 +39,7 @@ export const InactiveView: React.FC<InactiveViewProps> = ({
       ) : (
         <button 
           onClick={() => window.location.href = '/'}
-          className="px-8 py-4 bg-indigo-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-indigo-700 transition-all active:scale-95 shadow-lg shadow-indigo-200"
+          className="px-8 py-4 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-800 transition-all active:scale-95 shadow-lg shadow-slate-200"
         >
           Go to Home
         </button>

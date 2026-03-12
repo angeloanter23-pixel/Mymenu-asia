@@ -200,7 +200,7 @@ export default function App() {
         setCart([]);
     }
 
-    if (token && (!hasSession || (storedSession && storedSession.qr_token !== token))) {
+    if (token) {
         try {
             const details = await MenuService.getQRCodeByCode(token);
             if (details) {
@@ -214,35 +214,45 @@ export default function App() {
                     }
                 }
 
-                const existingSession = await MenuService.getActiveSessionByQR(details.id);
-                
-                const session = {
-                    ...(existingSession || { id: `scan-${Date.now()}`, session_token: `scan-${Date.now()}` }),
-                    restaurant_id: details.restaurant_id,
-                    label: details.label,
-                    restaurantName: details.restaurant_name,
-                    status: 'active',
-                    qr_token: details.code,
-                    theme: details.theme,
-                    pin_required: existingSession?.pin_required 
-                };
+                if (!hasSession || (storedSession && storedSession.qr_token !== token)) {
+                    const existingSession = await MenuService.getActiveSessionByQR(details.id);
+                    
+                    const session = {
+                        ...(existingSession || { id: `scan-${Date.now()}`, session_token: `scan-${Date.now()}` }),
+                        restaurant_id: details.restaurant_id,
+                        label: details.label,
+                        restaurantName: details.restaurant_name,
+                        status: 'active',
+                        qr_token: details.code,
+                        theme: details.theme,
+                        pin_required: existingSession?.pin_required 
+                    };
 
-                setActiveSession(session);
-                localStorage.setItem('foodie_active_session', JSON.stringify(session));
-                if (session.theme) applyTheme(session.theme);
-                await syncDatabaseData(session.restaurant_id);
-                setShowWelcomeModal(true);
-                setCurrentView('menu');
-                
-                return;
+                    setActiveSession(session);
+                    localStorage.setItem('foodie_active_session', JSON.stringify(session));
+                    if (session.theme) applyTheme(session.theme);
+                    await syncDatabaseData(session.restaurant_id);
+                    setShowWelcomeModal(true);
+                    setCurrentView('menu');
+                    return;
+                } else {
+                    // Session exists and matches token
+                    setCurrentView('menu');
+                    return;
+                }
             }
         } catch (e) {
             console.error("QR Auto-resolve failed", e);
         }
         
-        setInitialTokenFromUrl(token);
-        setCurrentView('qr-verify');
-        return;
+        if (!hasSession || (storedSession && storedSession.qr_token !== token)) {
+            setInitialTokenFromUrl(token);
+            setCurrentView('qr-verify');
+            return;
+        } else {
+            setCurrentView('menu');
+            return;
+        }
     }
 
     const landingOverlays = ['pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance'];

@@ -37,6 +37,17 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({
     return () => subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (showPaymentModal || showProofModal || showLoginModal) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [showPaymentModal, showProofModal, showLoginModal]);
+
   const handlePaymentSelect = (method: 'gcash' | 'maya') => {
     setSelectedPayment(method);
     setShowPaymentModal(false);
@@ -199,12 +210,12 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({
         {/* Support Hub / FAQ */}
         <section className="w-full py-24 px-6 bg-white">
           <div className="max-w-4xl mx-auto space-y-16">
-            <div className="p-10 bg-indigo-50 rounded-[2.5rem] border border-indigo-100 text-center space-y-6">
+            <div className="p-10 bg-slate-50 rounded-[2.5rem] border border-slate-100 text-center space-y-6">
               <h5 className="text-xl font-bold text-slate-900">Still have questions?</h5>
               <p className="text-slate-500 text-sm">Our specialists are here to help you get started.</p>
               <button 
                 onClick={() => window.location.href = 'mailto:support@mymenu.asia'}
-                className="px-8 py-4 bg-indigo-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-indigo-100"
+                className="px-8 py-4 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-slate-200 hover:bg-black transition-colors"
               >
                 Contact Support
               </button>
@@ -216,38 +227,37 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({
       {/* Payment Modal */}
       {showPaymentModal && !showProofModal && createPortal(
         <div className="fixed inset-0 z-[3000] flex items-end justify-center font-jakarta">
-          <div onClick={() => setShowPaymentModal(false)} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" />
-          <div className="w-full max-w-xl bg-white rounded-t-[3rem] p-10 animate-slide-up relative shadow-2xl border-t border-slate-100 max-h-[90vh] overflow-y-auto no-scrollbar">
-            <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8" />
+          <div onClick={() => setShowPaymentModal(false)} className="absolute inset-0 bg-black/40 backdrop-blur-sm animate-fade-in" />
+          <div className="w-full max-w-md bg-[#F2F2F7] rounded-t-[2rem] animate-slide-up relative shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar pb-8">
+            <div className="sticky top-0 bg-[#F2F2F7] z-10 pt-4 pb-2 px-4 flex flex-col items-center">
+              <div className="w-10 h-1.5 bg-slate-300 rounded-full mb-4" />
+              <h3 className="text-[17px] font-semibold text-slate-900 tracking-tight">Payment Method</h3>
+              <p className="text-slate-500 text-[13px] mt-1">Select your preferred payment channel</p>
+            </div>
             
-            <div className="space-y-8">
-              <div className="text-center space-y-2">
-                <h3 className="text-2xl font-black uppercase tracking-tight">Payment Method</h3>
-                <p className="text-slate-500 text-sm font-medium">Select your preferred payment channel</p>
-              </div>
-
-              <div className="flex flex-col gap-4">
+            <div className="px-4 mt-4">
+              <div className="bg-white rounded-2xl overflow-hidden divide-y divide-slate-100">
                 <button 
                   onClick={() => handlePaymentSelect('gcash')}
-                  className="w-full p-6 rounded-3xl border border-slate-100 bg-slate-50 flex items-center gap-6 group hover:border-blue-200 hover:bg-blue-50 transition-all text-left"
+                  className="w-full px-4 py-3.5 flex items-center gap-4 hover:bg-slate-50 transition-colors text-left active:bg-slate-100"
                 >
-                  <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-blue-100 group-hover:scale-105 transition-transform shrink-0">G</div>
+                  <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white text-lg font-bold shrink-0">G</div>
                   <div className="flex-1">
-                    <p className="text-[11px] font-black uppercase tracking-widest text-blue-600 mb-1">GCash</p>
-                    <p className="text-lg font-black text-slate-900 tracking-tight leading-none">Angelo Anter</p>
-                    <p className="text-sm font-bold text-slate-500 mt-1">0929 375 9739</p>
+                    <p className="text-[15px] font-semibold text-slate-900 leading-tight">GCash</p>
+                    <p className="text-[13px] text-slate-500 mt-0.5">Angelo Anter • 0929 375 9739</p>
                   </div>
+                  <i className="fa-solid fa-chevron-right text-slate-300 text-sm"></i>
                 </button>
                 <button 
                   onClick={() => handlePaymentSelect('maya')}
-                  className="w-full p-6 rounded-3xl border border-slate-100 bg-slate-50 flex items-center gap-6 group hover:border-emerald-200 hover:bg-emerald-50 transition-all text-left"
+                  className="w-full px-4 py-3.5 flex items-center gap-4 hover:bg-slate-50 transition-colors text-left active:bg-slate-100"
                 >
-                  <div className="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-emerald-100 group-hover:scale-105 transition-transform shrink-0">M</div>
+                  <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white text-lg font-bold shrink-0">M</div>
                   <div className="flex-1">
-                    <p className="text-[11px] font-black uppercase tracking-widest text-emerald-600 mb-1">Maya</p>
-                    <p className="text-lg font-black text-slate-900 tracking-tight leading-none">Angelo Anter</p>
-                    <p className="text-sm font-bold text-slate-500 mt-1">0929 375 9739</p>
+                    <p className="text-[15px] font-semibold text-slate-900 leading-tight">Maya</p>
+                    <p className="text-[13px] text-slate-500 mt-0.5">Angelo Anter • 0929 375 9739</p>
                   </div>
+                  <i className="fa-solid fa-chevron-right text-slate-300 text-sm"></i>
                 </button>
               </div>
             </div>
@@ -259,53 +269,56 @@ export const UpgradeView: React.FC<UpgradeViewProps> = ({
       {/* Proof of Payment Modal */}
       {showProofModal && createPortal(
         <div className="fixed inset-0 z-[3000] flex items-end justify-center font-jakarta">
-          <div onClick={() => setShowProofModal(false)} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" />
-          <div className="w-full max-w-xl bg-white rounded-t-[3rem] p-10 animate-slide-up relative shadow-2xl border-t border-slate-100 max-h-[90vh] overflow-y-auto no-scrollbar">
-            <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8" />
+          <div onClick={() => setShowProofModal(false)} className="absolute inset-0 bg-black/40 backdrop-blur-sm animate-fade-in" />
+          <div className="w-full max-w-md bg-[#F2F2F7] rounded-t-[2rem] animate-slide-up relative shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar pb-8">
+            <div className="sticky top-0 bg-[#F2F2F7] z-10 pt-4 pb-2 px-4 flex flex-col items-center">
+              <div className="w-10 h-1.5 bg-slate-300 rounded-full mb-4" />
+              <h3 className="text-[17px] font-semibold text-slate-900 tracking-tight">Send Proof</h3>
+              <p className="text-slate-500 text-[13px] mt-1">Please send your receipt to activate</p>
+            </div>
             
-            <div className="space-y-8">
-              <div className="text-center space-y-2">
-                <h3 className="text-2xl font-black uppercase tracking-tight">Send Proof</h3>
-                <p className="text-slate-500 text-sm font-medium">Please send your receipt to activate your account</p>
+            <div className="px-4 mt-4 space-y-4">
+              <div className="bg-white rounded-2xl overflow-hidden divide-y divide-slate-100">
+                <div className="px-4 py-3.5 flex items-center justify-between">
+                  <span className="text-[15px] text-slate-500">Method</span>
+                  <span className="text-[15px] font-semibold text-slate-900 capitalize">{selectedPayment}</span>
+                </div>
+                <div className="px-4 py-3.5 flex items-center justify-between">
+                  <span className="text-[15px] text-slate-500">Account Name</span>
+                  <span className="text-[15px] font-semibold text-slate-900">Angelo Anter</span>
+                </div>
+                <div className="px-4 py-3.5 flex items-center justify-between">
+                  <span className="text-[15px] text-slate-500">Account Number</span>
+                  <span className="text-[15px] font-semibold text-slate-900">0929 375 9739</span>
+                </div>
               </div>
 
-              <div className="p-6 bg-indigo-50 rounded-3xl border border-indigo-100 space-y-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Account Details</p>
-                  <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${selectedPayment === 'gcash' ? 'bg-blue-100 text-blue-600' : 'bg-emerald-100 text-emerald-600'}`}>
-                    {selectedPayment}
-                  </span>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-xl font-black text-slate-900 tracking-tight">0929 375 9739</p>
-                  <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest">Angelo Anter</p>
-                </div>
-                <div className="pt-4 border-t border-indigo-100">
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-relaxed">
-                    Send proof of payment via messenger or Gmail
-                  </p>
-                  <div className="grid grid-cols-1 gap-3 mt-4">
-                    <button 
-                      onClick={() => window.open('https://m.me/940288252493266', '_blank')}
-                      className="w-full py-4 bg-indigo-600 text-white rounded-2xl font-black text-[11px] uppercase tracking-widest shadow-lg shadow-indigo-100 flex items-center justify-center gap-3 hover:bg-indigo-700 transition-all"
-                    >
-                      <i className="fa-brands fa-facebook-messenger text-lg"></i>
-                      Messenger
-                    </button>
-                    <button 
-                      onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Pro%20Upgrade%20Receipt'}
-                      className="w-full py-4 bg-white text-indigo-600 border border-indigo-100 rounded-2xl font-black text-[11px] uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-indigo-50 transition-all"
-                    >
-                      <i className="fa-solid fa-envelope text-lg"></i>
-                      Gmail
-                    </button>
+              <div className="bg-white rounded-2xl overflow-hidden divide-y divide-slate-100">
+                <button 
+                  onClick={() => window.open('https://m.me/940288252493266', '_blank')}
+                  className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition-colors active:bg-slate-100"
+                >
+                  <div className="flex items-center gap-3">
+                    <i className="fa-brands fa-facebook-messenger text-slate-900 text-lg w-6 text-center"></i>
+                    <span className="text-[15px] font-semibold text-slate-900">Send via Messenger</span>
                   </div>
-                </div>
+                  <i className="fa-solid fa-chevron-right text-slate-300 text-sm"></i>
+                </button>
+                <button 
+                  onClick={() => window.location.href = 'mailto:support@mymenu.asia?subject=Pro%20Upgrade%20Receipt'}
+                  className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition-colors active:bg-slate-100"
+                >
+                  <div className="flex items-center gap-3">
+                    <i className="fa-solid fa-envelope text-slate-900 text-lg w-6 text-center"></i>
+                    <span className="text-[15px] font-semibold text-slate-900">Send via Email</span>
+                  </div>
+                  <i className="fa-solid fa-chevron-right text-slate-300 text-sm"></i>
+                </button>
               </div>
               
               <button 
                 onClick={() => { setShowProofModal(false); setShowPaymentModal(true); }}
-                className="w-full py-2 text-slate-400 font-bold text-[10px] uppercase tracking-widest hover:text-slate-600 transition-colors"
+                className="w-full py-3.5 bg-white rounded-2xl text-[15px] font-semibold text-slate-900 hover:bg-slate-50 active:bg-slate-100 transition-colors"
               >
                 Back to Payment Methods
               </button>
