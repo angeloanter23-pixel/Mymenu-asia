@@ -212,8 +212,7 @@ export default function App() {
                 if (details.restaurant?.account_type === 'trial' && details.restaurant?.trial_end_at) {
                     const end = new Date(details.restaurant.trial_end_at).getTime();
                     if (Date.now() > end) {
-                        setInactiveReason('trial_ended');
-                        setCurrentView('menu');
+                        setCurrentView('inactive');
                         return;
                     }
                 }
@@ -270,8 +269,7 @@ export default function App() {
                  if (restaurant.account_type === 'trial' && restaurant.trial_end_at) {
                      const end = new Date(restaurant.trial_end_at).getTime();
                      if (Date.now() > end) {
-                         setInactiveReason('trial_ended');
-                         setCurrentView('menu'); // We'll show the inactive message in the menu view or a separate one
+                         setCurrentView('inactive');
                          return;
                      }
                  }
@@ -315,8 +313,7 @@ export default function App() {
                 if (restData.account_type === 'trial' && restData.trial_end_at) {
                     const end = new Date(restData.trial_end_at).getTime();
                     if (Date.now() > end) {
-                        setInactiveReason('trial_ended');
-                        setCurrentView('menu');
+                        setCurrentView('inactive');
                         return;
                     }
                 }
@@ -366,8 +363,7 @@ export default function App() {
           if (restaurant && restaurant.account_type === 'trial' && restaurant.trial_end_at) {
             const end = new Date(restaurant.trial_end_at).getTime();
             if (Date.now() > end) {
-              setInactiveReason('trial_ended');
-              window.history.replaceState(null, '', `/admin/${restaurant.id}/trial-ended`);
+              setCurrentView('inactive');
             }
           }
         } catch (e) {
@@ -555,7 +551,7 @@ export default function App() {
       case 'login': return <LoginView onBack={() => navigateTo('landing')} onLoginSuccess={() => navigateTo('admin')} onShowTerms={() => navigateTo('terms')} onShowPrivacy={() => navigateTo('privacy')} />;
       case 'upgrade': return <UpgradeView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} title="Upgrade your plan" subtitle="Choose the plan that fits your business needs." />;
       case 'trial-end': return <TrialEndedView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
-      case 'inactive': return <InactiveView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
+      case 'inactive': return <InactiveView title="Digital menu inactive" subtitle="This restaurant digital menu is inactive." onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
       case 'demo': return <DemoHubView onBack={() => navigateTo('landing')} onSelectDemo={handleDemoSelect} onSignUp={() => navigateTo('sign-up')} />;
       case 'articles': return <ArticlesView onBack={() => navigateTo('landing')} />;
       case 'article': return <ArticleViewer id={selectedArticleId} onBack={() => navigateTo('articles')} />;
