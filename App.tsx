@@ -412,13 +412,7 @@ export default function App() {
     init();
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' && session) {
-        const path = window.location.pathname.replace(/^\//, '');
-        if (path === 'login') {
-          setCurrentView('admin');
-          window.history.replaceState(null, '', '/admin');
-        }
-      }
+      // Removed auto-redirect to admin so LoginView can handle the "Welcome back" modal
     });
 
     window.addEventListener('popstate', syncStateWithURL);

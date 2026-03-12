@@ -22,11 +22,11 @@ const LoginView: React.FC<{
 
   const handleGoogleLogin = async () => {
     let redirectUrl = typeof window !== 'undefined' && window.location.origin && window.location.origin !== 'null' 
-      ? `${window.location.origin}/admin` 
-      : 'https://ais-dev-vq36wkzk5myyzjspsrxtyg-10111269819.asia-east1.run.app/admin';
+      ? `${window.location.origin}/login` 
+      : 'https://ais-dev-vq36wkzk5myyzjspsrxtyg-10111269819.asia-east1.run.app/login';
 
     if (window.location.hostname.includes('mymenu.asia')) {
-        redirectUrl = 'https://www.mymenu.asia/admin';
+        redirectUrl = 'https://www.mymenu.asia/login';
     }
 
     await supabase.auth.signInWithOAuth({
@@ -75,7 +75,10 @@ const LoginView: React.FC<{
               </button>
             ) : user ? (
               <div className="space-y-6">
-                <p className="text-slate-500 font-medium text-base">You were previously logged in as <span className="font-bold text-slate-900">{user.email}</span></p>
+                <div className="text-center space-y-2">
+                  <h3 className="text-2xl font-bold text-slate-900">Welcome back</h3>
+                  <p className="text-slate-500 font-medium text-base">You are logged in as <br/><span className="font-bold text-slate-900">{user.email}</span></p>
+                </div>
                 <button 
                   onClick={onLoginSuccess} 
                   className="w-full h-14 bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition-colors uppercase tracking-widest flex items-center justify-center gap-4 rounded-xl"

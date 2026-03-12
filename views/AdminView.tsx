@@ -37,9 +37,6 @@ const AdminView: React.FC<AdminViewProps> = ({
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [hasRestaurant, setHasRestaurant] = useState<boolean | null>(null);
-  const [hasConfirmedAccount, setHasConfirmedAccount] = useState(() => {
-    return sessionStorage.getItem('hasConfirmedAccount') === 'true';
-  });
   const [hasCheckedSession, setHasCheckedSession] = useState(false);
 
   useEffect(() => {
@@ -76,37 +73,9 @@ const AdminView: React.FC<AdminViewProps> = ({
     return () => subscription.unsubscribe();
   }, []);
 
-  const handleGoogleLogin = async () => {
-    try {
-      let redirectUrl = typeof window !== 'undefined' && window.location.origin && window.location.origin !== 'null' 
-        ? `${window.location.origin}/admin` 
-        : 'https://ais-dev-vq36wkzk5myyzjspsrxtyg-10111269819.asia-east1.run.app/admin';
-
-      if (window.location.hostname.includes('mymenu.asia')) {
-          redirectUrl = 'https://www.mymenu.asia/admin';
-      }
-
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: {
-          redirectTo: redirectUrl
-        }
-      });
-      if (error) throw error;
-    } catch (e: any) {
-      console.error("Login failed", e.message);
-    }
-  };
-
-  const handleConfirmAccount = () => {
-    setHasConfirmedAccount(true);
-    sessionStorage.setItem('hasConfirmedAccount', 'true');
-  };
-
   const handleLogout = async () => {
     await supabase.auth.signOut();
     setIsAuthenticated(false);
-    sessionStorage.removeItem('hasConfirmedAccount');
     window.location.href = '/';
   };
 
