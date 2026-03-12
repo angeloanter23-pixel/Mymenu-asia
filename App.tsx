@@ -551,7 +551,7 @@ export default function App() {
       case 'node-registry':
       case 'compliance':
         return <LandingView initialOverlay={currentView === 'landing' ? null : currentView} onOverlayChange={(overlay) => navigateTo((overlay as ViewState) || 'landing')} onStart={() => navigateTo('demo')} onCreateMenu={() => navigateTo('login')} onImportMenu={() => {}} onMenuClick={() => setIsSidebarOpen(true)} onAffiliateAuth={() => navigateTo('affiliate-auth')} onAdminAuth={() => navigateTo('admin')} navigateTo={navigateTo} />;
-      case 'login': return <LoginView onBack={() => navigateTo('landing')} onLoginSuccess={() => navigateTo('admin')} />;
+      case 'login': return <LoginView onBack={() => navigateTo('landing')} onLoginSuccess={() => navigateTo('admin')} onShowTerms={() => navigateTo('terms')} onShowPrivacy={() => navigateTo('privacy')} />;
       case 'upgrade': return <UpgradeView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} title="Upgrade your plan" subtitle="Choose the plan that fits your business needs." />;
       case 'trial-end': return <TrialEndedView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
       case 'inactive': return <InactiveView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
@@ -615,7 +615,7 @@ export default function App() {
   return (
     <div className={`min-h-screen relative overflow-x-hidden ${['landing', 'pricing', 'about', 'contact', 'terms', 'investment', 'shop', 'enterprise', 'careers', 'guides', 'case-studies', 'help-center', 'privacy', 'node-registry', 'compliance'].includes(currentView) ? '' : ['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) ? 'w-full bg-[#F2F2F7]' : 'md:max-w-none md:mx-0 md:shadow-none max-w-xl mx-auto shadow-2xl bg-white'}`}>
       <style>{`.menu-theme-container { --brand-primary: ${appTheme.primary_color}; --brand-secondary: ${appTheme.secondary_color}; font-family: '${appTheme.font_family}', sans-serif !important; }`}</style>
-      {!inactiveReason && <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} onNavigate={navigateTo} currentView={currentView} isDemo={activeSession?.id?.startsWith('demo-')} />}
+      {!inactiveReason && currentView !== 'admin' && <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} onNavigate={navigateTo} currentView={currentView} isDemo={activeSession?.id?.startsWith('demo-')} />}
       <div className={!['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) ? `menu-theme-container min-h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden` : 'min-h-screen flex flex-col'}>
         {!inactiveReason && !['admin', 'super-admin', 'test-supabase', 'admin-faq', 'demo', 'articles', 'article', 'verification-barcode', 'affiliate-auth', 'affiliate-dashboard'].includes(currentView) && (
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">

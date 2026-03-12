@@ -2,7 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { User } from '@supabase/supabase-js';
 
-const LoginView: React.FC<{ onBack: () => void; onLoginSuccess: () => void }> = ({ onBack, onLoginSuccess }) => {
+const LoginView: React.FC<{ 
+  onBack: () => void; 
+  onLoginSuccess: () => void;
+  onShowTerms: () => void;
+  onShowPrivacy: () => void;
+}> = ({ onBack, onLoginSuccess, onShowTerms, onShowPrivacy }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -26,18 +31,19 @@ const LoginView: React.FC<{ onBack: () => void; onLoginSuccess: () => void }> = 
   if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
 
   return (
-    <div className="fixed inset-0 bg-white z-[200] flex flex-col font-jakarta selection:bg-slate-100">
-      <header className="flex justify-end p-6">
-        <button 
-          onClick={onBack}
-          className="text-slate-400 hover:text-slate-900 transition-all"
-        >
-          <i className="fa-solid fa-xmark text-2xl"></i>
-        </button>
-      </header>
+    <div className="fixed inset-0 z-[200] flex flex-col justify-end">
+      <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={onBack} />
+      <div className="bg-white w-full rounded-t-[2rem] p-6 pb-12 animate-slide-up shadow-2xl relative">
+        <header className="flex justify-end mb-6">
+          <button 
+            onClick={onBack}
+            className="text-slate-400 hover:text-slate-900 transition-all"
+          >
+            <i className="fa-solid fa-xmark text-2xl"></i>
+          </button>
+        </header>
 
-      <div className="flex-1 flex flex-col items-center justify-center p-6">
-        <div className="w-full max-w-md space-y-10">
+        <div className="w-full max-w-md mx-auto space-y-10">
           <div className="space-y-4">
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
               Merchant Login
@@ -75,6 +81,10 @@ const LoginView: React.FC<{ onBack: () => void; onLoginSuccess: () => void }> = 
                 <span>Sign in with Google</span>
               </button>
             )}
+            
+            <p className="text-xs text-slate-400 text-center leading-relaxed">
+              By signing in, you agree to our <button onClick={onShowTerms} className="underline text-slate-600 hover:text-slate-900">Terms & Conditions</button> and <button onClick={onShowPrivacy} className="underline text-slate-600 hover:text-slate-900">Privacy Policy</button>.
+            </p>
           </div>
         </div>
       </div>
