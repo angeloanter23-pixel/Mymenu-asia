@@ -24,6 +24,7 @@ import { HelpCenterSection } from '../landing-page/HelpCenterSection';
 import { PrivacySection } from '../landing-page/PrivacySection';
 import { NodeRegistrySection } from '../landing-page/NodeRegistrySection';
 import { ComplianceSection } from '../landing-page/ComplianceSection';
+import { ViewState } from '../types';
 
 interface LandingViewProps {
   initialOverlay?: string | null;

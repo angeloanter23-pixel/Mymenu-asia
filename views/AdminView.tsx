@@ -228,7 +228,7 @@ const AdminView: React.FC<AdminViewProps> = ({
   return (
     <LoginView 
       onBack={onBackToMenu || (() => window.location.href = '/')}
-      onLoginSuccess={() => {}}
+      onLoginSuccess={() => window.location.href = '/admin'}
       onShowTerms={() => {}}
       onShowPrivacy={() => {}}
       isDemo={isDemo}

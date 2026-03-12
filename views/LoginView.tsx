@@ -21,10 +21,18 @@ const LoginView: React.FC<{
   }, []);
 
   const handleGoogleLogin = async () => {
+    let redirectUrl = typeof window !== 'undefined' && window.location.origin && window.location.origin !== 'null' 
+      ? `${window.location.origin}/admin` 
+      : 'https://ais-dev-vq36wkzk5myyzjspsrxtyg-10111269819.asia-east1.run.app/admin';
+
+    if (window.location.hostname.includes('mymenu.asia')) {
+        redirectUrl = 'https://www.mymenu.asia/admin';
+    }
+
     await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/admin`,
+        redirectTo: redirectUrl,
         queryParams: { prompt: 'select_account' }
       }
     });

@@ -398,8 +398,22 @@ export default function App() {
       setIsBooting(false);
     };
     init();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN' && session) {
+        const path = window.location.pathname.replace(/^\//, '');
+        if (!path || path === 'login' || path === 'landing') {
+          setCurrentView('admin');
+          window.history.replaceState(null, '', '/admin');
+        }
+      }
+    });
+
     window.addEventListener('popstate', syncStateWithURL);
-    return () => window.removeEventListener('popstate', syncStateWithURL);
+    return () => {
+      window.removeEventListener('popstate', syncStateWithURL);
+      subscription.unsubscribe();
+    };
   }, []);
 
   const navigateTo = (view: ViewState, param?: string) => { 
@@ -560,7 +574,7 @@ export default function App() {
         return <LandingView initialOverlay={currentView === 'landing' ? null : currentView} onOverlayChange={(overlay) => navigateTo((overlay as ViewState) || 'landing')} onStart={() => navigateTo('demo')} onCreateMenu={() => navigateTo('login')} onImportMenu={() => {}} onMenuClick={() => setIsSidebarOpen(true)} onAffiliateAuth={() => navigateTo('affiliate-auth')} onAdminAuth={() => navigateTo('admin')} navigateTo={navigateTo} />;
       case 'login': return <LoginView onBack={() => navigateTo('landing')} onLoginSuccess={() => navigateTo('admin')} onShowTerms={() => navigateTo('terms')} onShowPrivacy={() => navigateTo('privacy')} />;
       case 'upgrade': return <UpgradeView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} title="Upgrade your plan" subtitle="Choose the plan that fits your business needs." />;
-      case 'trial-end': return <TrialEndedView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
+      case 'trial-end': return <UpgradeView onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} title="Your 24-hour trial has ended." subtitle="Your menu and settings are safely saved, but editing and QR ordering are currently disabled. Upgrade your account to continue using MyMenu." />;
       case 'inactive': return <InactiveView title="Digital menu inactive" subtitle="This restaurant digital menu is inactive." onLogout={async () => { await supabase.auth.signOut(); window.location.href = '/'; }} />;
       case 'demo': return <DemoHubView onBack={() => navigateTo('landing')} onSelectDemo={handleDemoSelect} onSignUp={() => navigateTo('sign-up')} />;
       case 'articles': return <ArticlesView onBack={() => navigateTo('landing')} />;
@@ -586,19 +600,6 @@ export default function App() {
       case 'sign-up': return <SignUpView onBack={() => navigateTo('affiliate-auth')} onComplete={() => navigateTo('admin')} />;
       case 'create-restaurant': return <AdminView menuItems={menuItems} setMenuItems={setMenuItems} categories={categories} setCategories={setCategories} feedbacks={feedbacks} setFeedbacks={setFeedbacks} salesHistory={[]} setSalesHistory={() => {}} adminCreds={{}} setAdminCreds={() => {}} onExit={() => navigateTo('landing')} onLogoUpdate={() => {}} onThemeUpdate={applyTheme} appTheme={appTheme} onOpenFAQ={() => navigateTo('admin-faq')} onBackToMenu={() => navigateTo('landing')} onNavigateToCreateMenu={() => { setActiveSession(null); navigateTo('admin'); }} onNavigateToCreateRestaurant={(userId, email) => navigateTo('create-restaurant')} onLoginSuccess={(restaurantId, restaurantName) => { syncDatabaseData(restaurantId); console.log("Logged in to:", restaurantName); }} isDemo={activeSession?.id?.startsWith('demo-')} />;
       case 'admin': 
-        if (inactiveReason) {
-          return (
-            <UpgradeView 
-              isExpired={true}
-              title={inactiveReason === 'trial_ended' ? "Your 24-hour trial has ended." : "Digital menu inactive."}
-              subtitle={inactiveReason === 'trial_ended' ? "Your menu and settings are safely saved, but editing and QR ordering are currently disabled. Upgrade your account to continue using MyMenu." : "The digital menu for this restaurant is currently inactive."}
-              onLogout={async () => {
-                await supabase.auth.signOut();
-                window.location.href = '/';
-              }}
-            />
-          );
-        }
         return <AdminView menuItems={menuItems} setMenuItems={setMenuItems} categories={categories} setCategories={setCategories} feedbacks={feedbacks} setFeedbacks={setFeedbacks} salesHistory={[]} setSalesHistory={() => {}} adminCreds={{}} setAdminCreds={() => {}} onExit={() => navigateTo('landing')} onLogoUpdate={() => {}} onThemeUpdate={applyTheme} appTheme={appTheme} onOpenFAQ={() => navigateTo('admin-faq')} onBackToMenu={() => navigateTo('landing')} onNavigateToCreateMenu={() => { setActiveSession(null); navigateTo('admin'); }} onNavigateToCreateRestaurant={(userId, email) => navigateTo('create-restaurant')} onLoginSuccess={(restaurantId, restaurantName) => { syncDatabaseData(restaurantId); console.log("Logged in to:", restaurantName); }} isDemo={activeSession?.id?.startsWith('demo-')} />;
       default: return null;
     }
