@@ -209,7 +209,7 @@ export default function App() {
                     const end = new Date(details.restaurant.trial_end_at).getTime();
                     if (Date.now() > end) {
                         setCurrentView('inactive');
-                        window.history.replaceState(null, '', `/${token}/inactive`);
+                        window.history.replaceState(null, '', `/inactive/${token}`);
                         return;
                     }
                 }
@@ -280,14 +280,14 @@ export default function App() {
                  // Check trial status
                  if (restaurant.status === 'inactive') {
                      setCurrentView('inactive');
-                     window.history.replaceState(null, '', `/${path}/inactive`);
+                     window.history.replaceState(null, '', `/inactive/${path}`);
                      return;
                  }
                  if (restaurant.account_type === 'trial' && restaurant.trial_end_at) {
                      const end = new Date(restaurant.trial_end_at).getTime();
                      if (Date.now() > end) {
                          setCurrentView('inactive');
-                         window.history.replaceState(null, '', `/${path}/inactive`);
+                         window.history.replaceState(null, '', `/inactive/${path}`);
                          return;
                      }
                  }
@@ -332,7 +332,7 @@ export default function App() {
                     const end = new Date(restData.trial_end_at).getTime();
                     if (Date.now() > end) {
                         setCurrentView('inactive');
-                        window.history.replaceState(null, '', `/${restaurantId}/inactive`);
+                        window.history.replaceState(null, '', `/inactive/${restaurantId}`);
                         return;
                     }
                 }
@@ -375,8 +375,14 @@ export default function App() {
       setIsBooting(true);
       const { data: { session: supabaseSession } } = await supabase.auth.getSession();
       
+      const path = window.location.pathname.replace(/^\//, '');
+      const urlParams = new URLSearchParams(window.location.search);
+      const token = urlParams.get('token') || (path.length === 6 ? path : null);
+      const isRoot = (!path || path === '/') && !token;
+      const isAdminRoute = path.startsWith('admin') || path.startsWith('super-admin') || isRoot;
+
       // Check trial status for logged in merchant
-      if (supabaseSession?.user) {
+      if (supabaseSession?.user && isAdminRoute) {
         try {
           const restaurant = await MenuService.getRestaurantByOwnerId(supabaseSession.user.id);
           if (restaurant && restaurant.account_type === 'trial' && restaurant.trial_end_at) {
@@ -384,6 +390,8 @@ export default function App() {
             if (Date.now() > end) {
               setCurrentView('trial-end');
               window.history.replaceState(null, '', `/admin/${restaurant.id}/trial-end`);
+              setIsBooting(false);
+              return;
             }
           }
         } catch (e) {
@@ -394,12 +402,6 @@ export default function App() {
       const isPersistent = await checkSessionValid();
       await syncStateWithURL();
       
-      const path = window.location.pathname.replace(/^\//, '');
-      const urlParams = new URLSearchParams(window.location.search);
-      const token = urlParams.get('token') || (path.length === 6 ? path : null);
-      
-      const isRoot = (!path || path === '/') && !token;
-
       // Force admin view if logged in at root
       if (supabaseSession && isRoot) {
         setCurrentView('admin');
